@@ -1,4 +1,4 @@
-From c5ad70d57593188cf97b158134e8328548a171d1 Mon Sep 17 00:00:00 2001
+From 7c6e71c6229643772a78f210cf66bcfb396f82bc Mon Sep 17 00:00:00 2001
 From: Jiandong Chen <cjd19940801@gmail.com>
 Date: Wed, 16 Dec 2026 19:39:30 -0800
 Subject: [PATCH] [filesystem][CurlFile] Handle a refused reconnect when
@@ -156,10 +156,10 @@ index 77717ed21..97e7cce28 100644
        std::string GetInfoString(int infoType);
  
 diff --git a/xbmc/filesystem/test/CMakeLists.txt b/xbmc/filesystem/test/CMakeLists.txt
-index 56c447221..579176203 100644
+index d3d767ec8..c2cbd216a 100644
 --- a/xbmc/filesystem/test/CMakeLists.txt
 +++ b/xbmc/filesystem/test/CMakeLists.txt
-@@ -37,6 +37,7 @@ endif()
+@@ -41,6 +41,7 @@ endif()
  
  if(TARGET ${APP_NAME_LC}::MicroHttpd)
    list(APPEND SOURCES TestHTTPDirectory.cpp
