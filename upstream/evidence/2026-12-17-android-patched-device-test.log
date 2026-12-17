@@ -1,0 +1,46 @@
+# Patched Kodi 21.3 (org.xbmc.kodi115, build 4fe44db) on the Android 11 projector, limit_server.py limit=2 lag=1.0s
+06:43:51 open
+06:44:01 active=1 pos=2.4%
+06:44:08 seek 30% -> 2.5% ; after 6s active=1 pos=30.4%
+06:44:15 seek 60% -> 60.0% ; after 6s active=1 pos=60.7%
+06:44:21 seek 20% -> 20.0% ; after 6s active=1 pos=20.7%
+06:44:28 seek 80% -> 80.0% ; after 6s active=1 pos=80.7%
+06:44:35 seek 45% -> 45.0% ; after 6s active=1 pos=45.7%
+06:44:41 seek 10% -> 10.0% ; after 6s active=1 pos=10.7%
+06:44:48 seek 70% -> 70.0% ; after 6s active=1 pos=70.7%
+06:44:54 seek 50% -> 50.0% ; after 6s active=1 pos=50.7%
+06:45:01 seek 35% -> 35.0% ; after 6s active=1 pos=35.7%
+06:45:07 seek 90% -> 90.0% ; after 6s active=1 pos=90.7%
+
+   0.000s serving test.mkv (359918171 bytes) on 192.168.5.211:8765, limit=2, lag=1.0s
+   1.654s OPEN   #1 range=0- active=1 closing=0
+   1.655s CLOSE  #1 sent=0MB active=0
+  10.605s OPEN   #2 range=0- active=1 closing=0
+  10.613s CLOSE  #2 sent=0MB active=0
+  10.620s OPEN   #3 range=0- active=1 closing=1
+  10.636s REFUSE range=0- active=1 closing=1 -> 403
+  20.907s OPEN   #4 range=359787099- active=2 closing=0
+  20.907s CLOSE  #4 sent=0MB active=1
+  20.941s REFUSE range=105891334- active=1 closing=1 -> 403
+  20.947s CLOSE  #3 sent=22MB active=0
+  20.957s REFUSE range=105891334- active=0 closing=2 -> 403
+  21.476s REFUSE range=105891334- active=0 closing=2 -> 403
+  22.493s OPEN   #5 range=105891334- active=1 closing=0
+  27.768s CLOSE  #5 sent=20MB active=0
+  27.774s OPEN   #6 range=213850317- active=1 closing=1
+  34.340s CLOSE  #6 sent=21MB active=0
+  34.348s OPEN   #7 range=69323286- active=1 closing=1
+  40.824s CLOSE  #7 sent=21MB active=0
+  40.830s OPEN   #8 range=285839051- active=1 closing=1
+  47.431s CLOSE  #8 sent=21MB active=0
+  47.439s OPEN   #9 range=159727228- active=1 closing=1
+  53.944s CLOSE  #9 sent=21MB active=0
+  53.954s OPEN   #10 range=33433395- active=1 closing=1
+  60.468s CLOSE  #10 sent=21MB active=0
+  60.475s OPEN   #11 range=250043192- active=1 closing=1
+  66.990s CLOSE  #11 sent=21MB active=0
+  67.004s OPEN   #12 range=177812552- active=1 closing=1
+  73.528s CLOSE  #12 sent=21MB active=0
+  73.535s OPEN   #13 range=124071693- active=1 closing=1
+  80.106s CLOSE  #13 sent=20MB active=0
+  80.118s OPEN   #14 range=322208494- active=1 closing=1

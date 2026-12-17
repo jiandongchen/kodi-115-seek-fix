@@ -19,7 +19,10 @@ Some servers limit the number of concurrent connections to a file. The 115 cloud
 
 ## How has this been tested?
 - New `TestCurlFileSeek` against a local `CWebServer` that refuses a given number of requests with 403: a refused reconnect with multi session, a refused reconnect with a single session, and a seek that keeps failing followed by a successful seek. The three tests fail without the change. `TestCurlFileSeek`, `TestCurlHttpClient`, `TestCurlHttpClientNetwork`, `TestHTTPDirectory` and `TestFileCache` pass on Linux.
-- A backport to 21.3, together with the failed-seek handling that master's `CFileCache` has had since ad03fcf1d, was built for Android armeabi-v7a and tested on an Android 11 device with 1080p and 2160p Matroska files from a WebDAV source redirected to the 115 CDN, with multi session enabled: <N seeks, forward and backward, during playback and while paused; results>.
+- A backport to 21.3, together with the failed-seek handling that master's `CFileCache` has had since ad03fcf1d, was built for Android armeabi-v7a and tested on an Android 11 device with 1080p Matroska files and multi session enabled:
+  - Against [limit_server.py](https://github.com/jiandongchen/kodi-115-seek-fix/blob/1baee2f08fc1680a1d9bfec49a1607e6a8b56c84/upstream/repro/limit_server.py) (two downloads per file, one-second release delay), ten seeks between 10 % and 90 % during playback all reached the target. The first reconnect was refused with 403; Kodi fell back to a single session, and the second retry succeeded 1.5 s after the first refusal. None of the following nine reconnects was refused.
+  - Against the 115 CDN through a WebDAV source, three bursts of three seeks 0.8 s apart each ended at the last requested position.
+  - Unpatched 21.3 on the same device ended playback after a refused reconnect (#31363).
 
 ## What is the effect on users?
 Seeking no longer ends playback when a server that limits connections per file temporarily refuses the reconnect. On such a server a seek can take up to about 1.5 s longer with the default settings.
