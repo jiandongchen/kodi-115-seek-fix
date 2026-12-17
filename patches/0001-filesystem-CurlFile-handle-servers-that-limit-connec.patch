@@ -1,4 +1,4 @@
-From a9024f7f3af780b29f562e830c4296757f58f4af Mon Sep 17 00:00:00 2001
+From 6e84ccc3c9831ae8f710ff58f214eb8c05ed28ca Mon Sep 17 00:00:00 2001
 From: Jiandong Chen <cjd19940801@gmail.com>
 Date: Wed, 16 Dec 2026 18:55:24 -0800
 Subject: [PATCH 1/2] [filesystem] CurlFile: handle servers that limit
@@ -12,23 +12,25 @@ the second or third seek ended playback with a fake end of file.
 
 - treat a missing response or an HTTP error on reconnect as a failure,
   like Open() does, and fall back to a single session
-- retry 403/429/503 with a backoff (curlretries times), since the server
-  may not have released the connection that was just closed
-- CFileCache::Seek: report a failed source seek instead of success
+- retry 403/429/503 and missing responses with a backoff (curlretries
+  times, at most 4 s each), since the server may not have released the
+  connection that was just closed
+- CFileCache::Seek: report a failed source seek instead of success, and
+  go back to the previous source position so playback can continue
 - advancedsettings: <network><disablemultisession> to use a single
   session from the start
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- xbmc/filesystem/CurlFile.cpp       | 105 ++++++++++++++++++++++-------
+ xbmc/filesystem/CurlFile.cpp       | 109 ++++++++++++++++++++++-------
  xbmc/filesystem/CurlFile.h         |   1 +
- xbmc/filesystem/FileCache.cpp      |   4 ++
+ xbmc/filesystem/FileCache.cpp      |  13 ++++
  xbmc/settings/AdvancedSettings.cpp |   2 +
  xbmc/settings/AdvancedSettings.h   |   1 +
- 5 files changed, 88 insertions(+), 25 deletions(-)
+ 5 files changed, 101 insertions(+), 25 deletions(-)
 
 diff --git a/xbmc/filesystem/CurlFile.cpp b/xbmc/filesystem/CurlFile.cpp
-index ec78006..c40e06a 100644
+index ec78006..964303e 100644
 --- a/xbmc/filesystem/CurlFile.cpp
 +++ b/xbmc/filesystem/CurlFile.cpp
 @@ -242,6 +242,15 @@ size_t CCurlFile::CReadState::WriteCallback(char *buffer, size_t size, size_t ni
@@ -66,7 +68,7 @@ index ec78006..c40e06a 100644
    if (m_multisession)
    {
      if (!m_oldState)
-@@ -1449,44 +1463,85 @@ int64_t CCurlFile::Seek(int64_t iFilePosition, int iWhence)
+@@ -1449,44 +1463,89 @@ int64_t CCurlFile::Seek(int64_t iFilePosition, int iWhence)
    else
      m_state->Disconnect();
  
@@ -122,17 +124,20 @@ index ec78006..c40e06a 100644
 +  // yet. Give it a moment before giving up.
 +  const int maxRetries =
 +      CServiceBroker::GetSettingsComponent()->GetAdvancedSettings()->m_curlretries;
-+  for (int retry = 0; failed() && IsRetryableHttpResponse(response) && retry < maxRetries &&
-+                      !m_state->m_cancelled;
++  for (int retry = 0; failed() && (response <= 0 || IsRetryableHttpResponse(response)) &&
++                      retry < maxRetries && !m_state->m_cancelled;
 +       ++retry)
 +  {
-+    const auto delay = std::chrono::milliseconds(500 << retry);
-+    CLog::Log(LOGWARNING,
-+              "CCurlFile::{} - <{}> Server returned {} on seek, retry {}/{} in {} ms",
++    const auto delay = std::chrono::milliseconds(std::min(500 << std::min(retry, 3), 4000));
++    CLog::Log(LOGWARNING, "CCurlFile::{} - <{}> Reconnect for seek failed ({}), retry {}/{} in {} ms",
 +              __FUNCTION__, CURL::GetRedacted(m_url), response, retry + 1, maxRetries,
 +              delay.count());
 +    m_state->Disconnect();
-+    KODI::TIME::Sleep(delay);
++    // sleep in slices, so that closing the file isn't held up
++    for (auto slept = 0ms; slept < delay && !m_state->m_cancelled; slept += 100ms)
++      KODI::TIME::Sleep(100ms);
++    if (m_state->m_cancelled)
++      break;
 +    response = Reconnect(nextPos);
 +  }
 +
@@ -143,6 +148,7 @@ index ec78006..c40e06a 100644
 +    m_state->Disconnect();
 +    m_state->m_fileSize = fileSize;
 +    m_state->m_bLastError = false; // don't let FillBuffer() silently reconnect at position 0
++    m_state->m_filePos = -1; // not connected: the next Seek() must reconnect, even to position 0
 +    if (response < 0)
        m_seekable = false;
 -      return -1;
@@ -190,16 +196,32 @@ index 88f2923..65e7942 100644
        std::string GetInfoString(int infoType);
  
 diff --git a/xbmc/filesystem/FileCache.cpp b/xbmc/filesystem/FileCache.cpp
-index 94f7bd9..1c17168 100644
+index 94f7bd9..9621b8e 100644
 --- a/xbmc/filesystem/FileCache.cpp
 +++ b/xbmc/filesystem/FileCache.cpp
-@@ -552,6 +552,10 @@ int64_t CFileCache::Seek(int64_t iFilePosition, int iWhence)
+@@ -268,6 +268,12 @@ void CFileCache::Process()
+                     __FUNCTION__, m_sourcePath, GetLastError(), m_nSeekResult);
+           m_seekPossible = m_source.IoControl(IOCTRL_SEEK_POSSIBLE, NULL);
+           sourceSeekFailed = true;
++
++          // The source may be left unusable (e.g. disconnected after the server refused the
++          // connection): go back to where we were reading, so that playback can continue.
++          if (m_seekPossible && m_source.Seek(m_writePos, SEEK_SET) != m_writePos)
++            CLog::Log(LOGERROR, "CFileCache::{} - <{}> failed to restore source position {}",
++                      __FUNCTION__, m_sourcePath, m_writePos);
+         }
+       }
+ 
+@@ -552,6 +558,13 @@ int64_t CFileCache::Seek(int64_t iFilePosition, int iWhence)
          return -1;
      }
  
 +    // the cache thread could not seek the source (m_nSeekResult is m_seekPos on success)
 +    if (m_nSeekResult != m_seekPos)
++    {
++      m_pCache->Seek(m_readPos); // the cache may have moved its read position already
 +      return -1;
++    }
 +
      /* wait for any remaining data */
      if(m_seekPos < iTarget)

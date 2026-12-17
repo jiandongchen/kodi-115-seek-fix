@@ -17,8 +17,10 @@ negative response as failure, so the 403 counted as success, the next read retur
 
 - treat a missing response or an HTTP error on reconnect as a failure (as `Open()` does) and
   fall back to a single session
-- retry 403/429/503 with a backoff (`<network><curlretries>` times: 0.5 s, 1 s, 2 s, ...)
-- `CFileCache::Seek` reports a failed source seek instead of success
+- retry 403/429/503 and missing responses with a backoff (`<network><curlretries>` times:
+  0.5 s, 1 s, 2 s, then 4 s)
+- `CFileCache::Seek` reports a failed source seek instead of success, and the cache goes back to
+  the previous source position so playback continues
 - new advanced setting `<network><disablemultisession>true</disablemultisession>` to use a single
   connection from the start
 
