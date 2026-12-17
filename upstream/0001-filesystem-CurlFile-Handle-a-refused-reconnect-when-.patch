@@ -1,4 +1,4 @@
-From 726a2926f562352817021530fb3ce241f51c5e1f Mon Sep 17 00:00:00 2001
+From c5ad70d57593188cf97b158134e8328548a171d1 Mon Sep 17 00:00:00 2001
 From: Jiandong Chen <cjd19940801@gmail.com>
 Date: Wed, 16 Dec 2026 19:39:30 -0800
 Subject: [PATCH] [filesystem][CurlFile] Handle a refused reconnect when
@@ -20,11 +20,11 @@ session, and retry a refused reconnect after a delay.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- xbmc/filesystem/CurlFile.cpp              |  79 +++++++++--
+ xbmc/filesystem/CurlFile.cpp              |  79 +++++++--
  xbmc/filesystem/CurlFile.h                |   3 +
  xbmc/filesystem/test/CMakeLists.txt       |   1 +
- xbmc/filesystem/test/TestCurlFileSeek.cpp | 163 ++++++++++++++++++++++
- 4 files changed, 237 insertions(+), 9 deletions(-)
+ xbmc/filesystem/test/TestCurlFileSeek.cpp | 187 ++++++++++++++++++++++
+ 4 files changed, 261 insertions(+), 9 deletions(-)
  create mode 100644 xbmc/filesystem/test/TestCurlFileSeek.cpp
 
 diff --git a/xbmc/filesystem/CurlFile.cpp b/xbmc/filesystem/CurlFile.cpp
@@ -169,10 +169,10 @@ index 56c447221..579176203 100644
  
 diff --git a/xbmc/filesystem/test/TestCurlFileSeek.cpp b/xbmc/filesystem/test/TestCurlFileSeek.cpp
 new file mode 100644
-index 000000000..af31f9c53
+index 000000000..0f3a517d5
 --- /dev/null
 +++ b/xbmc/filesystem/test/TestCurlFileSeek.cpp
-@@ -0,0 +1,163 @@
+@@ -0,0 +1,187 @@
 +/*
 + *  Copyright (C) 2026 Team Kodi
 + *  This file is part of Kodi - https://kodi.tv
@@ -183,12 +183,12 @@ index 000000000..af31f9c53
 +
 +#include "ServiceBroker.h"
 +#include "URL.h"
++#include "XBDateTime.h"
 +#include "filesystem/CurlFile.h"
-+#include "filesystem/File.h"
 +#include "network/DNSNameCache.h"
 +#include "network/WebServer.h"
-+#include "network/httprequesthandler/HTTPFileHandler.h"
-+#include "test/TestUtils.h"
++#include "network/httprequesthandler/IHTTPRequestHandler.h"
++#include "utils/HttpRangeUtils.h"
 +#include "utils/StringUtils.h"
 +
 +#include <atomic>
@@ -210,30 +210,21 @@ index 000000000..af31f9c53
 +
 +struct ServerState
 +{
-+  std::string file;
++  std::vector<uint8_t> data;
 +  std::atomic<int> refuse{0}; // number of upcoming requests to refuse
 +  std::atomic<int> requests{0};
 +};
 +
-+// Serves a file and refuses a given number of requests with 403, like a server whose limit of
-+// connections per file is reached
-+class CLimitedFileHandler : public CHTTPFileHandler
++// Serves a file with ranges and refuses a given number of requests with 403, like a server whose
++// limit of connections per file is reached
++class CLimitedFileHandler : public IHTTPRequestHandler
 +{
 +public:
 +  explicit CLimitedFileHandler(std::shared_ptr<ServerState> state) : m_state(std::move(state)) {}
 +  CLimitedFileHandler(const HTTPRequest& request, std::shared_ptr<ServerState> state)
-+    : CHTTPFileHandler(request),
++    : IHTTPRequestHandler(request),
 +      m_state(std::move(state))
 +  {
-+    ++m_state->requests;
-+    if (m_state->refuse > 0)
-+    {
-+      --m_state->refuse;
-+      m_response.type = HTTPError;
-+      m_response.status = MHD_HTTP_FORBIDDEN;
-+    }
-+    else
-+      SetFile(m_state->file, MHD_HTTP_OK);
 +  }
 +
 +  IHTTPRequestHandler* Create(const HTTPRequest& request) const override
@@ -246,10 +237,50 @@ index 000000000..af31f9c53
 +    return request.pathUrl == "/file.bin";
 +  }
 +
-+  MHD_RESULT HandleRequest() override { return MHD_YES; }
++  // CWebServer only parses the Range header of a request that can be cached
++  bool CanHandleRanges() const override { return true; }
++  bool CanBeCached() const override { return true; }
++  bool GetLastModifiedDate(CDateTime& lastModified) const override
++  {
++    lastModified = CDateTime(2026, 1, 1, 0, 0, 0);
++    return true;
++  }
++
++  MHD_RESULT HandleRequest() override
++  {
++    ++m_state->requests;
++    if (m_state->refuse > 0)
++    {
++      --m_state->refuse;
++      m_response.type = HTTPError;
++      m_response.status = MHD_HTTP_FORBIDDEN;
++      return MHD_YES;
++    }
++
++    const uint64_t size = m_state->data.size();
++    uint64_t first = 0;
++    uint64_t last = size - 1;
++    m_response.status = MHD_HTTP_OK;
++    if (GetRequestedRanges(size) && !m_request.ranges.IsEmpty())
++    {
++      first = m_request.ranges.Begin()->GetFirstPosition();
++      last = m_request.ranges.Begin()->GetLastPosition();
++      m_response.status = MHD_HTTP_PARTIAL_CONTENT;
++      AddResponseHeader(MHD_HTTP_HEADER_CONTENT_RANGE,
++                        HttpRangeUtils::GenerateContentRangeHeaderValue(first, last, size));
++    }
++    m_responseRange = CHttpResponseRange(m_state->data.data() + first, first, last);
++    m_response.type = HTTPMemoryDownloadNoFreeNoCopy;
++    m_response.contentType = "application/octet-stream";
++    m_response.totalLength = size;
++    return MHD_YES;
++  }
++
++  HttpResponseRanges GetResponseData() const override { return {m_responseRange}; }
 +
 +private:
 +  std::shared_ptr<ServerState> m_state;
++  CHttpResponseRange m_responseRange;
 +};
 +
 +} // unnamed namespace
@@ -259,14 +290,9 @@ index 000000000..af31f9c53
 +protected:
 +  void SetUp() override
 +  {
-+    std::vector<uint8_t> data(FILE_SIZE);
++    m_state->data.resize(FILE_SIZE);
 +    for (int64_t i = 0; i < FILE_SIZE; ++i)
-+      data[i] = PatternAt(i);
-+    m_tempFile = XBMC_CREATETEMPFILE(".bin");
-+    ASSERT_NE(m_tempFile, nullptr);
-+    ASSERT_EQ(m_tempFile->Write(data.data(), data.size()), FILE_SIZE);
-+    m_tempFile->Flush();
-+    m_state->file = XBMC_TEMPFILEPATH(m_tempFile);
++      m_state->data[i] = PatternAt(i);
 +
 +    CServiceBroker::RegisterDNSNameCache(std::make_shared<CDNSNameCache>());
 +    ASSERT_TRUE(m_webServer.Start(0, "", ""));
@@ -280,7 +306,6 @@ index 000000000..af31f9c53
 +      m_webServer.Stop();
 +    m_webServer.UnregisterRequestHandler(&m_handler);
 +    CServiceBroker::UnregisterDNSNameCache();
-+    XBMC_DELETETEMPFILE(m_tempFile);
 +  }
 +
 +  static void ExpectDataAt(XFILE::CCurlFile& file, int64_t pos)
@@ -294,7 +319,6 @@ index 000000000..af31f9c53
 +  std::shared_ptr<ServerState> m_state = std::make_shared<ServerState>();
 +  CLimitedFileHandler m_handler{m_state};
 +  CWebServer m_webServer;
-+  XFILE::CFile* m_tempFile = nullptr;
 +  CURL m_url;
 +};
 +
