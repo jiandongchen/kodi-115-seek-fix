@@ -1,0 +1,80 @@
+name: Kodi master unit tests (upstream patch)
+
+on:
+  push:
+    paths:
+      - "upstream/*.patch"
+      - ".github/workflows/test-master.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: test-master-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      KODI_BASE: cace3f81929b6e38e1cebe012c36840d7adafc4c
+      TESTS: "TestCurlFileSeek.*:TestCurlHttpClientNetwork.*:TestCurlHttpClient.*:TestHTTPDirectory.*:TestFileCache.*"
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache/CodeQL \
+            /usr/local/share/boost /usr/share/swift /usr/local/share/powershell /usr/local/julia* \
+            /opt/microsoft /opt/google/chrome /usr/local/share/chromium
+          df -h /
+
+      # same packages as .github/workflows/sonarqube.yml in xbmc/xbmc
+      - name: Install dependencies
+        run: |
+          sudo apt update
+          sudo apt install -y debhelper autoconf automake autopoint bison gettext autotools-dev cmake curl default-jre doxygen gawk gcc gdc gperf libasound2-dev libass-dev libavahi-client-dev libavahi-common-dev libbluetooth-dev libbluray-dev libbz2-dev libcdio-dev libcrossguid-dev libcurl4-openssl-dev libcwiid-dev libdbus-1-dev libdrm-dev libegl1-mesa-dev libenca-dev libexiv2-dev libflac-dev libfmt-dev libfontconfig-dev libfreetype6-dev libfribidi-dev libfstrcmp-dev libgcrypt-dev libgif-dev libgles2-mesa-dev libgl1-mesa-dev libglu1-mesa-dev libgnutls28-dev libgpg-error-dev libgtest-dev libiso9660-dev libjpeg-dev liblcms2-dev libltdl-dev liblzo2-dev libmicrohttpd-dev libmysqlclient-dev libnfs-dev libogg-dev libpcre2-dev libplist-dev libpng-dev libpulse-dev libshairplay-dev libsmbclient-dev libspdlog-dev libsqlite3-dev libssl-dev libtag1-dev libtiff5-dev libtinyxml-dev libtinyxml2-dev libtool libudev-dev libunistring-dev libva-dev libvdpau-dev libvorbis-dev libxmu-dev libxrandr-dev libxt-dev lsb-release meson nasm ninja-build nlohmann-json3-dev python3-dev python3-pil python3-pip unzip uuid-dev zip zlib1g-dev
+          sudo apt install -y libcec-dev liblirc-dev libflatbuffers-dev
+          sudo apt install -y libglew-dev libwayland-dev libxkbcommon-dev waylandpp-dev wayland-protocols
+          sudo apt install -y libgbm-dev libinput-dev libcap-dev libsndio-dev libmariadbd-dev libdisplay-info-dev
+
+      - name: Install SWIG
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fL -o swig.tar.gz https://mirrors.kodi.tv/build-deps/sources/swig-4.5.0.tar.gz
+          echo "fef7c3db99d2894064ac8cded989dc574fc15b8a497db6239e278e326616c905df8c2d2a28848f6e0874c1732af958772d504da84c5f068b719a4d192a472e96  swig.tar.gz" | sha512sum -c -
+          mkdir swig-src
+          tar -xf swig.tar.gz -C swig-src --strip-components=1
+          cmake -S swig-src -B swig-build
+          cmake --build swig-build -j$(nproc)
+          sudo cmake --install swig-build
+
+      - name: Check out Kodi master and apply the patch
+        run: |
+          git init -q xbmc
+          cd xbmc
+          git remote add origin https://github.com/xbmc/xbmc.git
+          git fetch -q --depth 1 origin "$KODI_BASE"
+          git checkout -q FETCH_HEAD
+          git -c user.name=ci -c user.email=ci@localhost am ../upstream/*.patch
+          git log --oneline -2
+
+      - name: Configure
+        run: cmake -S xbmc -B build -G Ninja -D APP_RENDER_SYSTEM=gl -D ENABLE_INTERNAL_FFMPEG=ON -D ENABLE_TESTING=ON
+
+      - name: Build kodi-test with the fix
+        run: cmake --build build --target kodi-test
+
+      - name: Run tests with the fix
+        working-directory: build
+        run: ./kodi-test --gtest_filter="$TESTS"
+
+      - name: Run the new tests without the fix (expected to fail)
+        working-directory: build
+        continue-on-error: true
+        run: |
+          git -C ../xbmc checkout "$KODI_BASE" -- xbmc/filesystem/CurlFile.cpp xbmc/filesystem/CurlFile.h
+          cmake --build . --target kodi-test
+          ./kodi-test --gtest_filter="TestCurlFileSeek.*"
