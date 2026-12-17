@@ -11,7 +11,7 @@ With this change, an HTTP error on reconnect, other than at the end of the file:
 The reconnect is moved into `Reconnect()`, as it is now called from two places.
 
 ## Motivation and context
-Fixes #XXXXX.
+Fixes #31363.
 
 Some servers limit the number of concurrent connections to a file. The 115 cloud storage CDN allows two connections per file and answers a third with 403. With multi session, a Matroska file already uses both connections once the cues at the end of the file have been read, and every further seek closes one connection and opens another. The server does not always release the closed connection before the new one arrives. `Seek()` then reported success, the next read returned no data, `CFileCache` marked the end of input, and playback ended.
 
