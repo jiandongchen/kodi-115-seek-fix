@@ -1,0 +1,26 @@
+From 8ade9bbf0f8d6c88cc32fd85c10ab921de4c878f Mon Sep 17 00:00:00 2001
+From: Jiandong Chen <cjd19940801@gmail.com>
+Date: Wed, 16 Dec 2026 18:55:24 -0800
+Subject: [PATCH 2/2] [android] Label the side-by-side build Kodi 115
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ tools/android/packaging/xbmc/strings.xml.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tools/android/packaging/xbmc/strings.xml.in b/tools/android/packaging/xbmc/strings.xml.in
+index 141a1a3..0a3a931 100644
+--- a/tools/android/packaging/xbmc/strings.xml.in
++++ b/tools/android/packaging/xbmc/strings.xml.in
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+ 
+-    <string name="app_name">@APP_NAME@</string>
++    <string name="app_name">Kodi 115</string>
+     <string name="search_hint">@APP_NAME@</string>
+ 
+     <string name="suggestion_channel">Suggestions</string>
+-- 
+2.50.1 (Apple Git-155)
+

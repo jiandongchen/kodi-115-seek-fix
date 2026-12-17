@@ -1,0 +1,241 @@
+From a9024f7f3af780b29f562e830c4296757f58f4af Mon Sep 17 00:00:00 2001
+From: Jiandong Chen <cjd19940801@gmail.com>
+Date: Wed, 16 Dec 2026 18:55:24 -0800
+Subject: [PATCH 1/2] [filesystem] CurlFile: handle servers that limit
+ connections per file on seek
+
+A reconnect after a seek treated any HTTP response, including errors, as
+success: CReadState::Connect() returns the response code and Seek() only
+checked for a negative value. Cloud storage CDNs that allow two
+connections per file answer a third one with 403, so with multi session
+the second or third seek ended playback with a fake end of file.
+
+- treat a missing response or an HTTP error on reconnect as a failure,
+  like Open() does, and fall back to a single session
+- retry 403/429/503 with a backoff (curlretries times), since the server
+  may not have released the connection that was just closed
+- CFileCache::Seek: report a failed source seek instead of success
+- advancedsettings: <network><disablemultisession> to use a single
+  session from the start
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ xbmc/filesystem/CurlFile.cpp       | 105 ++++++++++++++++++++++-------
+ xbmc/filesystem/CurlFile.h         |   1 +
+ xbmc/filesystem/FileCache.cpp      |   4 ++
+ xbmc/settings/AdvancedSettings.cpp |   2 +
+ xbmc/settings/AdvancedSettings.h   |   1 +
+ 5 files changed, 88 insertions(+), 25 deletions(-)
+
+diff --git a/xbmc/filesystem/CurlFile.cpp b/xbmc/filesystem/CurlFile.cpp
+index ec78006..c40e06a 100644
+--- a/xbmc/filesystem/CurlFile.cpp
++++ b/xbmc/filesystem/CurlFile.cpp
+@@ -242,6 +242,15 @@ size_t CCurlFile::CReadState::WriteCallback(char *buffer, size_t size, size_t ni
+   return size * nitems;
+ }
+ 
++namespace
++{
++// Responses a server sends when it (temporarily) refuses another connection to the same file.
++bool IsRetryableHttpResponse(long response)
++{
++  return response == 403 || response == 429 || response == 503;
++}
++} // unnamed namespace
++
+ CCurlFile::CReadState::CReadState()
+ {
+   m_easyHandle = NULL;
+@@ -1144,6 +1153,8 @@ bool CCurlFile::Open(const CURL& url)
+                 __FUNCTION__, redactPath);
+       m_multisession = false;
+     }
++    else if (CServiceBroker::GetSettingsComponent()->GetAdvancedSettings()->m_curlDisableMultiSession)
++      m_multisession = false;
+   }
+ 
+   if(StringUtils::EqualsNoCase(m_state->m_httpheader.GetValue("Transfer-Encoding"), "chunked"))
+@@ -1420,6 +1431,9 @@ int64_t CCurlFile::Seek(int64_t iFilePosition, int iWhence)
+   if(m_state->Seek(nextPos))
+     return nextPos;
+ 
++  // Disconnect() resets the size: keep it for the end of file check and for restoring on failure
++  const int64_t fileSize = m_state->m_fileSize;
++
+   if (m_multisession)
+   {
+     if (!m_oldState)
+@@ -1449,44 +1463,85 @@ int64_t CCurlFile::Seek(int64_t iFilePosition, int iWhence)
+   else
+     m_state->Disconnect();
+ 
+-  // re-setup common curl options
+-  SetCommonOptions(m_state);
+-
+-  /* caller might have changed some headers (needed for daap)*/
+-  //! @todo daap is gone. is this needed for something else?
+-  SetRequestHeaders(m_state);
++  long response = Reconnect(nextPos);
+ 
+-  m_state->m_filePos = nextPos;
+-  m_state->m_sendRange = true;
+-  m_state->m_bRetry = m_allowRetry;
++  // Connect() returns the HTTP response code (0 if there was none). Like Open(), treat a missing
++  // response or an HTTP error as a failure, except at the very end of the file where a range
++  // error is expected.
++  const bool atEof = fileSize > 0 && nextPos >= fileSize;
++  const auto failed = [&response, atEof]() { return !atEof && (response <= 0 || response >= 400); };
+ 
+-  long response = m_state->Connect(m_bufferSize);
+-  if(response < 0 && (m_state->m_fileSize == 0 || m_state->m_fileSize != m_state->m_filePos))
++  if (failed() && m_multisession)
+   {
+-    if(m_multisession)
++    // Some servers limit the number of concurrent connections per file (e.g. cloud storage
++    // CDNs allow two) and refuse another one with an HTTP error. Continue with a single session.
++    CLog::Log(LOGWARNING,
++              "CCurlFile::{} - <{}> Reconnect for seek failed ({}), disabling multi session",
++              __FUNCTION__, CURL::GetRedacted(m_url), response);
++    if (m_oldState)
+     {
+-      if (m_oldState)
+-      {
+-        delete m_state;
+-        m_state     = m_oldState;
+-        m_oldState  = NULL;
+-      }
+-      // Retry without multisession
+-      m_multisession = false;
+-      return Seek(iFilePosition, iWhence);
++      delete m_state;
++      m_state     = m_oldState;
++      m_oldState  = NULL;
+     }
+-    else
+-    {
++    m_multisession = false;
++    return Seek(nextPos, SEEK_SET);
++  }
++
++  // A server that limits concurrent connections may not have released the one we just closed
++  // yet. Give it a moment before giving up.
++  const int maxRetries =
++      CServiceBroker::GetSettingsComponent()->GetAdvancedSettings()->m_curlretries;
++  for (int retry = 0; failed() && IsRetryableHttpResponse(response) && retry < maxRetries &&
++                      !m_state->m_cancelled;
++       ++retry)
++  {
++    const auto delay = std::chrono::milliseconds(500 << retry);
++    CLog::Log(LOGWARNING,
++              "CCurlFile::{} - <{}> Server returned {} on seek, retry {}/{} in {} ms",
++              __FUNCTION__, CURL::GetRedacted(m_url), response, retry + 1, maxRetries,
++              delay.count());
++    m_state->Disconnect();
++    KODI::TIME::Sleep(delay);
++    response = Reconnect(nextPos);
++  }
++
++  if (failed())
++  {
++    CLog::Log(LOGERROR, "CCurlFile::{} - <{}> Seek to {} failed ({})", __FUNCTION__,
++              CURL::GetRedacted(m_url), nextPos, response);
++    m_state->Disconnect();
++    m_state->m_fileSize = fileSize;
++    m_state->m_bLastError = false; // don't let FillBuffer() silently reconnect at position 0
++    if (response < 0)
+       m_seekable = false;
+-      return -1;
+-    }
++    return -1;
+   }
+ 
++  if (m_state->m_fileSize == 0)
++    m_state->m_fileSize = fileSize;
++
+   SetCorrectHeaders(m_state);
+ 
+   return m_state->m_filePos;
+ }
+ 
++long CCurlFile::Reconnect(int64_t pos)
++{
++  // re-setup common curl options
++  SetCommonOptions(m_state);
++
++  /* caller might have changed some headers (needed for daap)*/
++  //! @todo daap is gone. is this needed for something else?
++  SetRequestHeaders(m_state);
++
++  m_state->m_filePos = pos;
++  m_state->m_sendRange = true;
++  m_state->m_bRetry = m_allowRetry;
++
++  return m_state->Connect(m_bufferSize);
++}
++
+ int64_t CCurlFile::GetLength()
+ {
+   if (!m_opened) return 0;
+diff --git a/xbmc/filesystem/CurlFile.h b/xbmc/filesystem/CurlFile.h
+index 88f2923..65e7942 100644
+--- a/xbmc/filesystem/CurlFile.h
++++ b/xbmc/filesystem/CurlFile.h
+@@ -143,6 +143,7 @@ namespace XFILE
+       void SetCommonOptions(CReadState* state, bool failOnError = true);
+       void SetRequestHeaders(CReadState* state);
+       void SetCorrectHeaders(CReadState* state);
++      long Reconnect(int64_t pos);
+       bool Service(const std::string& strURL, std::string& strHTML);
+       std::string GetInfoString(int infoType);
+ 
+diff --git a/xbmc/filesystem/FileCache.cpp b/xbmc/filesystem/FileCache.cpp
+index 94f7bd9..1c17168 100644
+--- a/xbmc/filesystem/FileCache.cpp
++++ b/xbmc/filesystem/FileCache.cpp
+@@ -552,6 +552,10 @@ int64_t CFileCache::Seek(int64_t iFilePosition, int iWhence)
+         return -1;
+     }
+ 
++    // the cache thread could not seek the source (m_nSeekResult is m_seekPos on success)
++    if (m_nSeekResult != m_seekPos)
++      return -1;
++
+     /* wait for any remaining data */
+     if(m_seekPos < iTarget)
+     {
+diff --git a/xbmc/settings/AdvancedSettings.cpp b/xbmc/settings/AdvancedSettings.cpp
+index cc06244..ac5e540 100644
+--- a/xbmc/settings/AdvancedSettings.cpp
++++ b/xbmc/settings/AdvancedSettings.cpp
+@@ -365,6 +365,7 @@ void CAdvancedSettings::Initialize()
+   m_curlDisableIPV6 = false;      //Certain hardware/OS combinations have trouble
+                                   //with ipv6.
+   m_curlDisableHTTP2 = false;
++  m_curlDisableMultiSession = false;
+ 
+ #if defined(TARGET_WINDOWS_DESKTOP)
+   m_minimizeToTray = false;
+@@ -849,6 +850,7 @@ void CAdvancedSettings::ParseSettingsFile(const std::string &file)
+     XMLUtils::GetInt(pElement, "curlkeepaliveinterval", m_curlKeepAliveInterval, 0, 300);
+     XMLUtils::GetBoolean(pElement, "disableipv6", m_curlDisableIPV6);
+     XMLUtils::GetBoolean(pElement, "disablehttp2", m_curlDisableHTTP2);
++    XMLUtils::GetBoolean(pElement, "disablemultisession", m_curlDisableMultiSession);
+     XMLUtils::GetString(pElement, "catrustfile", m_caTrustFile);
+   }
+ 
+diff --git a/xbmc/settings/AdvancedSettings.h b/xbmc/settings/AdvancedSettings.h
+index 5abbed2..3c5ca4c 100644
+--- a/xbmc/settings/AdvancedSettings.h
++++ b/xbmc/settings/AdvancedSettings.h
+@@ -292,6 +292,7 @@ class CAdvancedSettings : public ISettingCallback, public ISettingsHandler
+     int m_curlKeepAliveInterval;    // seconds
+     bool m_curlDisableIPV6;
+     bool m_curlDisableHTTP2;
++    bool m_curlDisableMultiSession;
+ 
+     std::string m_caTrustFile;
+ 
+-- 
+2.50.1 (Apple Git-155)
+

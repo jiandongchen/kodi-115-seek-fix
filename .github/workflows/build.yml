@@ -1,0 +1,100 @@
+name: Build Kodi Android (armeabi-v7a)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "patches/**"
+      - "scripts/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      KODI_TAG: 21.3-Omega
+      KODI_ABI_HOST: arm-linux-androideabi
+      KODI_APP_PACKAGE: org.xbmc.kodi115
+      NDK_VERSION: 21.4.7075529
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache/CodeQL \
+            /usr/local/share/boost /usr/share/swift /usr/local/share/powershell /usr/local/julia* \
+            /opt/microsoft /opt/google/chrome /usr/local/share/chromium
+          root_free=$(df --output=avail -B1G / | tail -1 | tr -d ' ')
+          mnt_free=0
+          mountpoint -q /mnt && mnt_free=$(df --output=avail -B1G /mnt | tail -1 | tr -d ' ')
+          work=$HOME/kodi-build
+          [ "$mnt_free" -gt "$root_free" ] && work=/mnt/kodi-build
+          sudo mkdir -p "$work" && sudo chown "$(id -u):$(id -g)" "$work"
+          echo "WORK=$work" >> "$GITHUB_ENV"
+          df -h / /mnt || true
+
+      - name: Install build packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q autoconf bison build-essential curl flex gawk git gperf \
+            lib32stdc++6 lib32z1 lib32z1-dev libcurl4-openssl-dev unzip zip zlib1g-dev
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: "17"
+          distribution: temurin
+
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-34" "build-tools;33.0.1" "ndk;$NDK_VERSION" > /dev/null
+
+      - name: Restore depends tarballs
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.WORK }}/tarballs
+          key: tarballs-${{ env.KODI_TAG }}-${{ env.KODI_ABI_HOST }}
+
+      - name: Signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "KODI_ANDROID_STORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build
+        env:
+          KODI_ANDROID_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KODI_ANDROID_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KODI_ANDROID_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: scripts/build-android.sh "$WORK"
+
+      - name: Collect APK
+        run: |
+          mkdir -p out
+          cp "$WORK"/xbmc/kodiapp-armeabi-v7a-release.apk "out/Kodi115-${KODI_TAG}-armeabi-v7a-${GITHUB_SHA::7}.apk"
+          sha256sum out/*.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kodi115-apk
+          path: out/*.apk
+          retention-days: 30
+
+      - name: Upload logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-logs
+          path: ${{ env.WORK }}/logs/
+          retention-days: 7
