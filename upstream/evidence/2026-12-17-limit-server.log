@@ -1,0 +1,8 @@
+   0.000s serving test.mkv (360218572 bytes) on 127.0.0.1:8765, limit=2, lag=1.0s
+  44.637s OPEN   #5 range=0- active=1 closing=0
+  44.638s CLOSE  #5 sent=0MB active=0
+  44.638s OPEN   #6 range=0- active=1 closing=1
+  53.109s OPEN   #7 range=360087500- active=2 closing=0
+  53.109s CLOSE  #7 sent=0MB active=1
+  53.117s REFUSE range=106267978- active=1 closing=1 -> 403
+  54.162s CLOSE  #6 sent=25MB active=0

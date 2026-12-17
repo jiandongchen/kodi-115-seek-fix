@@ -1,0 +1,1259 @@
+2026-12-17 05:58:23.886 T:3523105    info <general>: VideoPlayer::OpenFile: http://127.0.0.1:8765/test.mkv
+2026-12-17 05:58:23.886 T:3524251   debug <general>: Thread VideoPlayer start, auto delete: false
+2026-12-17 05:58:23.886 T:3523105   debug <general>: OnPlayBackStarted: CApplication::OnPlayBackStarted
+2026-12-17 05:58:23.886 T:3524251   debug <general>: Curl::Debug - TEXT: Uses proxy env variable NO_PROXY == '127.0.0.1,localhost'
+2026-12-17 05:58:23.886 T:3524251   debug <general>: Curl::Debug - TEXT: Re-using existing connection with host 127.0.0.1
+2026-12-17 05:58:23.886 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: HEAD /test.mkv HTTP/1.1
+2026-12-17 05:58:23.886 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: Host: 127.0.0.1:8765
+2026-12-17 05:58:23.887 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:23.887 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: Accept: */*
+2026-12-17 05:58:23.887 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: Accept-Encoding: deflate, gzip
+2026-12-17 05:58:23.887 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: Accept-Charset: UTF-8,*;q=0.8
+2026-12-17 05:58:23.887 T:3524251   debug <general>: Curl::Debug - HEADER_IN: HTTP/1.1 200 OK
+2026-12-17 05:58:23.887 T:3524251   debug <general>: Curl::Debug - HEADER_IN: Server: BaseHTTP/0.6 Python/3.12.11
+2026-12-17 05:58:23.887 T:3524251   debug <general>: Curl::Debug - HEADER_IN: Date: Thu, 17 Dec 2026 13:58:23 GMT
+2026-12-17 05:58:23.887 T:3524251   debug <general>: Curl::Debug - HEADER_IN: Content-Type: video/x-matroska
+2026-12-17 05:58:23.887 T:3524251   debug <general>: Curl::Debug - HEADER_IN: Accept-Ranges: bytes
+2026-12-17 05:58:23.887 T:3524251   debug <general>: Curl::Debug - HEADER_IN: Content-Length: 360218572
+2026-12-17 05:58:23.887 T:3524251   debug <general>: Curl::Debug - TEXT: Connection #0 to host 127.0.0.1 left intact
+2026-12-17 05:58:23.887 T:3524251   debug <general>: CCurlFile::GetMimeType - <http://127.0.0.1:8765/test.mkv> -> video/x-matroska
+2026-12-17 05:58:23.887 T:3524251    info <general>: Creating InputStream
+2026-12-17 05:58:23.887 T:3524251   debug <general>: CurlFile::Open - <http://127.0.0.1:8765/test.mkv>
+2026-12-17 05:58:23.887 T:3524251   debug <general>: Curl::Debug - TEXT: Uses proxy env variable NO_PROXY == '127.0.0.1,localhost'
+2026-12-17 05:58:23.889 T:3523289   debug <general>: Loading settings for http://127.0.0.1:8765/test.mkv
+2026-12-17 05:58:23.889 T:3524251   debug <general>: Curl::Debug - TEXT:   Trying 127.0.0.1:8765...
+2026-12-17 05:58:23.890 T:3523105   debug <general>: CVideoGUIInfo::InitCurrentItem(http://127.0.0.1:8765/test.mkv)
+2026-12-17 05:58:23.890 T:3524251   debug <general>: Curl::Debug - TEXT: Connected to 127.0.0.1 () port 8765
+2026-12-17 05:58:23.890 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: GET /test.mkv HTTP/1.1
+2026-12-17 05:58:23.890 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: Host: 127.0.0.1:8765
+2026-12-17 05:58:23.890 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: Range: bytes=0-
+2026-12-17 05:58:23.890 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:23.890 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: Accept: */*
+2026-12-17 05:58:23.890 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: Accept-Encoding: deflate, gzip
+2026-12-17 05:58:23.890 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: Accept-Charset: UTF-8,*;q=0.8
+2026-12-17 05:58:23.890 T:3524251   debug <general>: Curl::Debug - TEXT: Request completely sent off
+2026-12-17 05:58:23.890 T:3524251   debug <general>: Curl::Debug - HEADER_IN: HTTP/1.1 206 Partial Content
+2026-12-17 05:58:23.890 T:3524251   debug <general>: Curl::Debug - HEADER_IN: Server: BaseHTTP/0.6 Python/3.12.11
+2026-12-17 05:58:23.890 T:3524251   debug <general>: Curl::Debug - HEADER_IN: Date: Thu, 17 Dec 2026 13:58:23 GMT
+2026-12-17 05:58:23.890 T:3524251   debug <general>: Curl::Debug - HEADER_IN: Content-Type: video/x-matroska
+2026-12-17 05:58:23.891 T:3524251   debug <general>: Curl::Debug - HEADER_IN: Accept-Ranges: bytes
+2026-12-17 05:58:23.891 T:3524251   debug <general>: Curl::Debug - HEADER_IN: Content-Length: 360218572
+2026-12-17 05:58:23.891 T:3524251   debug <general>: Curl::Debug - HEADER_IN: Content-Range: bytes 0-360218571/360218572
+2026-12-17 05:58:23.891 T:3524251   debug <general>: Curl::Debug - TEXT: closing connection #0
+2026-12-17 05:58:23.891 T:3524251   debug <general>: CFileCache::Open - <http://127.0.0.1:8765/test.mkv> opening
+2026-12-17 05:58:23.891 T:3524251   debug <general>: CurlFile::Open - <http://127.0.0.1:8765/test.mkv>
+2026-12-17 05:58:23.891 T:3524251   debug <general>: Curl::Debug - TEXT: Uses proxy env variable NO_PROXY == '127.0.0.1,localhost'
+2026-12-17 05:58:23.891 T:3524251   debug <general>: Curl::Debug - TEXT: Hostname 127.0.0.1 was found in DNS cache
+2026-12-17 05:58:23.892 T:3524251   debug <general>: Curl::Debug - TEXT:   Trying 127.0.0.1:8765...
+2026-12-17 05:58:23.892 T:3524251   debug <general>: Curl::Debug - TEXT: Connected to 127.0.0.1 () port 8765
+2026-12-17 05:58:23.892 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: GET /test.mkv HTTP/1.1
+2026-12-17 05:58:23.892 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: Host: 127.0.0.1:8765
+2026-12-17 05:58:23.892 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: Range: bytes=0-
+2026-12-17 05:58:23.892 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:23.892 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: Accept: */*
+2026-12-17 05:58:23.892 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: Accept-Encoding: deflate, gzip
+2026-12-17 05:58:23.892 T:3524251   debug <general>: Curl::Debug - HEADER_OUT: Accept-Charset: UTF-8,*;q=0.8
+2026-12-17 05:58:23.892 T:3524251   debug <general>: Curl::Debug - HEADER_IN: HTTP/1.1 206 Partial Content
+2026-12-17 05:58:23.893 T:3524251   debug <general>: Curl::Debug - HEADER_IN: Server: BaseHTTP/0.6 Python/3.12.11
+2026-12-17 05:58:23.893 T:3524251   debug <general>: Curl::Debug - HEADER_IN: Date: Thu, 17 Dec 2026 13:58:23 GMT
+2026-12-17 05:58:23.893 T:3524251   debug <general>: Curl::Debug - HEADER_IN: Content-Type: video/x-matroska
+2026-12-17 05:58:23.893 T:3524251   debug <general>: Curl::Debug - HEADER_IN: Accept-Ranges: bytes
+2026-12-17 05:58:23.893 T:3524251   debug <general>: Curl::Debug - HEADER_IN: Content-Length: 360218572
+2026-12-17 05:58:23.893 T:3524251   debug <general>: Curl::Debug - HEADER_IN: Content-Range: bytes 0-360218571/360218572
+2026-12-17 05:58:23.893 T:3524251   debug <general>: Curl::Debug - TEXT: Request completely sent off
+2026-12-17 05:58:23.893 T:3524251   debug <general>: CFileCache::Open - <http://127.0.0.1:8765/test.mkv> source chunk size is 0, setting cache chunk size to 131072
+2026-12-17 05:58:23.893 T:3524251   debug <general>: CFileCache::Open - <http://127.0.0.1:8765/test.mkv> using double memory cache each sized 10485760 bytes
+2026-12-17 05:58:23.893 T:3524255   debug <general>: Thread FileCache start, auto delete: false
+2026-12-17 05:58:23.894 T:3524251    info <general>: Creating Demuxer
+2026-12-17 05:58:23.894 T:3524251   debug <general>: Open - probing detected format [matroska,webm]
+2026-12-17 05:58:23.894 T:3523105   debug <general>: CPlayerGUIInfo::InitCurrentItem(http://127.0.0.1:8765/test.mkv)
+2026-12-17 05:58:23.894 T:3524251   debug <general>: Open - avformat_find_stream_info starting
+2026-12-17 05:58:23.901 T:3523110   error <general>: -[CMediaKeyTap enableMediaKeyTap]: Failed to create media key tap. Check app accessibility permissions.
+2026-12-17 05:58:23.944 T:3524251   debug <general>: Open - av_find_stream_info finished
+2026-12-17 05:58:23.944 T:3524251    info <general>: ffmpeg[0x138021458]: Input #0, matroska,webm, from 'http://127.0.0.1:8765/test.mkv':
+2026-12-17 05:58:23.944 T:3524251    info <general>: ffmpeg[0x138021458]:   Metadata:
+2026-12-17 05:58:23.944 T:3524251    info <general>: ffmpeg[0x138021458]:     ENCODER         : Lavf63.1.102
+2026-12-17 05:58:23.944 T:3524251    info <general>: ffmpeg[0x138021458]:   Duration: 00:06:00.02, start: -0.021000, bitrate: 8004 kb/s
+2026-12-17 05:58:23.944 T:3524251    info <general>: ffmpeg[0x138021458]:   Stream #0:0: Video: h264 (High 4:4:4 Predictive), yuv444p(tv, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 24 fps, 24 tbr, 1k tbn
+2026-12-17 05:58:23.944 T:3524251    info <general>: ffmpeg[0x138021458]:     Metadata:
+2026-12-17 05:58:23.944 T:3524251    info <general>: ffmpeg[0x138021458]:       ENCODER         : Lavc63.1.102 libx264
+2026-12-17 05:58:23.944 T:3524251    info <general>: ffmpeg[0x138021458]:       DURATION        : 00:06:00.000000000
+2026-12-17 05:58:23.944 T:3524251    info <general>: ffmpeg[0x138021458]:   Stream #0:1: Audio: aac (LC), 48000 Hz, mono, fltp
+2026-12-17 05:58:23.944 T:3524251    info <general>: ffmpeg[0x138021458]:     Metadata:
+2026-12-17 05:58:23.944 T:3524251    info <general>: ffmpeg[0x138021458]:       ENCODER         : Lavc63.1.102 aac
+2026-12-17 05:58:23.944 T:3524251    info <general>: ffmpeg[0x138021458]:       DURATION        : 00:06:00.021000000
+2026-12-17 05:58:23.944 T:3524251   debug <general>: CDVDDemuxFFmpeg::AddStream ID: 0
+2026-12-17 05:58:23.944 T:3524251   debug <general>: CDVDDemuxFFmpeg::AddStream ID: 1
+2026-12-17 05:58:23.944 T:3524251   debug <general>: CFileCache::IoControl - setting maxRate to 8.40 Mbit/s with processWait of 100 ms
+2026-12-17 05:58:23.944 T:3524251   debug <general>: CDVDInputStreamFile::SetReadRate - set cache throttle rate to 1100602 bytes per second
+2026-12-17 05:58:23.944 T:3524251    info <general>: Opening stream: 0 source: 256
+2026-12-17 05:58:23.944 T:3524251    info <general>: Creating video codec with codec id: 27
+2026-12-17 05:58:23.944 T:3524251    info <general>: CDVDVideoCodecFFmpeg::Open() Using codec: H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10
+2026-12-17 05:58:23.944 T:3524251   debug <general>: CDVDVideoCodecFFmpeg - Updated codec: ff-h264
+2026-12-17 05:58:23.944 T:3524251   debug <general>: CVideoPlayerVideo::OpenStream - open stream with codec id: 27
+2026-12-17 05:58:23.944 T:3524251    info <general>: Creating video thread
+2026-12-17 05:58:23.944 T:3524257   debug <general>: Thread VideoPlayerVideo start, auto delete: false
+2026-12-17 05:58:23.944 T:3524257    info <general>: running thread: video_thread
+2026-12-17 05:58:23.944 T:3524257   debug <general>: CVideoPlayerVideo - CDVDMsg::GENERAL_PAUSE: false
+2026-12-17 05:58:23.945 T:3524251    info <general>: Opening stream: 1 source: 256
+2026-12-17 05:58:23.945 T:3524251    info <general>: Finding audio codec for: 86018
+2026-12-17 05:58:23.945 T:3524251    info <general>: CDVDAudioCodecFFmpeg::Open() Successful opened audio decoder aac
+2026-12-17 05:58:23.945 T:3524251    info <general>: OpenStream: Allowing max Out-Of-Sync Value of 50 ms
+2026-12-17 05:58:23.945 T:3524251    info <general>: Creating audio thread
+2026-12-17 05:58:23.945 T:3524258   debug <general>: Thread VideoPlayerAudio start, auto delete: false
+2026-12-17 05:58:23.945 T:3524258    info <general>: running thread: CVideoPlayerAudio::Process()
+2026-12-17 05:58:23.945 T:3524258   debug <general>: CVideoPlayerAudio - CDVDMsg::GENERAL_PAUSE: false
+2026-12-17 05:58:23.945 T:3524251   debug <general>: CVideoPlayer::SetCaching - caching state 1
+2026-12-17 05:58:23.945 T:3524251   debug <general>: CDVDClock::SetSpeedAdjust - adjusted:0.000000
+2026-12-17 05:58:23.945 T:3524251   debug <general>: CVideoPlayer::HandleMessages - player 2 reported state: 0
+2026-12-17 05:58:23.945 T:3524251   debug <general>: CVideoPlayer::HandleMessages - player 1 reported state: 0
+2026-12-17 05:58:23.945 T:3524251   debug <general>: CVideoPlayer::SetCaching - caching state 1
+2026-12-17 05:58:23.945 T:3523257   debug <general>: OnAVChange: CApplication::OnAVChange
+2026-12-17 05:58:23.945 T:3524251   debug <general>: CDVDClock::SetSpeedAdjust - adjusted:0.000000
+2026-12-17 05:58:23.945 T:3524257   debug <general>: CVideoPlayerVideo - Stillframe left, switching to normal playback
+2026-12-17 05:58:23.945 T:3524257   debug <general>: CDVDVideoCodecFFmpeg - Updated codec: ff-h264-vtb
+2026-12-17 05:58:23.948 T:3524251   debug <general>: CVideoPlayer::SetCaching - caching state 2
+2026-12-17 05:58:23.948 T:3524251   debug <general>: CDVDClock::SetSpeedAdjust - adjusted:0.000000
+2026-12-17 05:58:23.957 T:3524258   debug <general>: CDVDAudio::Pause - pausing audio stream
+2026-12-17 05:58:23.957 T:3524258    info <general>: Skipped 2 duplicate messages..
+2026-12-17 05:58:23.957 T:3524258    info <general>: Creating audio stream (codec id: 86018, channels: 1, sample rate: 48000, no pass-through)
+2026-12-17 05:58:23.957 T:3524258   debug <general>: CVideoPlayerAudio:: synctype set to 0: clock feedback
+2026-12-17 05:58:23.978 T:3523168    info <general>: CActiveAESink::OpenSink - initialize sink
+2026-12-17 05:58:23.996 T:3523105   debug <general>: ------ Window Init (DialogBusy.xml) ------
+2026-12-17 05:58:24.045 T:3524257   debug <general>: CRenderManager::Configure - change configuration. 1920x1080. display: 1920x1080. framerate: 24.00.
+2026-12-17 05:58:24.047 T:3523105   debug <general>: DeleteRenderer - deleting renderer
+2026-12-17 05:58:24.047 T:3523105   debug <general>: LinuxRendererGL: Cleaning up GL resources
+2026-12-17 05:58:24.049 T:3523105    info <general>: GL: Using CVBREF render method
+2026-12-17 05:58:24.049 T:3523105   debug <general>: GL: Requested render method: 0
+2026-12-17 05:58:24.050 T:3523105   debug <general>: GL: using shader format: NV12
+2026-12-17 05:58:24.050 T:3523105   debug <general>: GL: using tonemap method: reinhard
+2026-12-17 05:58:24.050 T:3523105    info <general>: GL: Selecting YUV 2 RGB shader
+2026-12-17 05:58:24.051 T:3523105    info <general>: Using GL_TEXTURE_RECTANGLE
+2026-12-17 05:58:24.052 T:3523105   debug <general>: CRenderManager::Configure - 5
+2026-12-17 05:58:24.053 T:3523105    info <general>: GL: Using CVBREF render method
+2026-12-17 05:58:24.053 T:3523105   debug <general>: GL: Requested render method: 0
+2026-12-17 05:58:24.053 T:3523105   debug <general>: GL: using shader format: NV12
+2026-12-17 05:58:24.053 T:3523105   debug <general>: GL: using tonemap method: reinhard
+2026-12-17 05:58:24.053 T:3523105    info <general>: GL: Selecting YUV 2 RGB shader
+2026-12-17 05:58:24.060 T:3524251   debug <general>: CVideoPlayer::HandleMessages - player started 2
+2026-12-17 05:58:24.060 T:3523289   debug <general>: OnAVChange: CApplication::OnAVChange
+2026-12-17 05:58:24.169 T:3523168   debug <general>: CCoreAudioStream::Close: Restoring original physical format for stream 0x48. ([lpcm] Mixable Interleaved 2 Channel 32-bit Floating Point LE (48000Hz))
+2026-12-17 05:58:24.274 T:3523168   debug <general>: CCoreAudioStream::SetPhysicalFormat: Physical format for stream 0x48. now active ([lpcm] Mixable Interleaved 2 Channel 32-bit Floating Point LE (48000Hz))
+2026-12-17 05:58:24.275 T:3523168   debug <general>: CCoreAudioStream::Close: Closed stream 0x48.
+2026-12-17 05:58:24.275 T:3523168   debug <general>: CActiveAESink::OpenSink - trying to open device DARWINOSX:Default
+2026-12-17 05:58:24.275 T:3523168    info <general>: virtual bool CAESinkDARWINOSX::Initialize(AEAudioFormat &, std::string &): Opening default device MacBook Pro扬声器
+2026-12-17 05:58:24.275 T:3523168   debug <general>: FindSuitableFormatForStream: Finding stream for format AE_FMT_FLOATP
+2026-12-17 05:58:24.275 T:3523168   debug <general>: FindSuitableFormatForStream: Physical Format: [lpcm] Mixable Interleaved 2 Channel 32-bit Floating Point LE (96000Hz) rated 1107.000000
+2026-12-17 05:58:24.275 T:3523168   debug <general>: FindSuitableFormatForStream: Physical Format: [lpcm] Mixable Interleaved 2 Channel 32-bit Floating Point LE (88200Hz) rated 671.500000
+2026-12-17 05:58:24.275 T:3523168   debug <general>: FindSuitableFormatForStream: Physical Format: [lpcm] Mixable Interleaved 2 Channel 32-bit Floating Point LE (48000Hz) rated 1509.000000
+2026-12-17 05:58:24.275 T:3523168   debug <general>: FindSuitableFormatForStream: Physical Format: [lpcm] Mixable Interleaved 2 Channel 32-bit Floating Point LE (44100Hz) rated 90.250000
+2026-12-17 05:58:24.275 T:3523168   debug <general>: Initialize: Selected stream[0] - id: 0X48, Physical Format: [lpcm] Mixable Interleaved 2 Channel 32-bit Floating Point LE (48000Hz) 
+2026-12-17 05:58:24.275 T:3523168   debug <general>: CCoreAudioDevice::SupportsMixing: Device mixing support : 'No'.
+2026-12-17 05:58:24.275 T:3523168   debug <general>: CCoreAudioStream::Open: Opened stream 0x48.
+2026-12-17 05:58:24.275 T:3523168   debug <general>: Initialize: Previous Virtual Format: [lpcm] Mixable Interleaved 2 Channel 32-bit Floating Point LE (48000Hz)
+2026-12-17 05:58:24.275 T:3523168   debug <general>: Initialize: Previous Physical Format: [lpcm] Mixable Interleaved 2 Channel 32-bit Floating Point LE (48000Hz)
+2026-12-17 05:58:24.276 T:3523168   debug <general>: CCoreAudioStream::SetPhysicalFormat: Physical format for stream 0x48. now active ([lpcm] Mixable Interleaved 2 Channel 32-bit Floating Point LE (48000Hz))
+2026-12-17 05:58:24.276 T:3523168   debug <general>: Initialize: New Virtual Format: [lpcm] Mixable Interleaved 2 Channel 32-bit Floating Point LE (48000Hz)
+2026-12-17 05:58:24.276 T:3523168   debug <general>: Initialize: New Physical Format: [lpcm] Mixable Interleaved 2 Channel 32-bit Floating Point LE (48000Hz)
+2026-12-17 05:58:24.276 T:3523168   debug <general>: GetAEChannelMap Engine requests layout FL, FR
+2026-12-17 05:58:24.276 T:3523168   debug <general>: GetAEChannelMap trying to map to stereo layout: [Left] [Right] 
+2026-12-17 05:58:24.276 T:3523168   debug <general>: GetAEChannelMap mapped channels to layout FL, FR
+2026-12-17 05:58:24.276 T:3523168   debug <general>: Initialize: using buffer size: 16384 (0.042667 ms)
+2026-12-17 05:58:24.284 T:3523168   debug <general>: CActiveAESink::OpenSink - DARWINOSX Initialized:
+2026-12-17 05:58:24.284 T:3523168   debug <general>:   Output Device : Device not found
+2026-12-17 05:58:24.284 T:3523168   debug <general>:   Sample Rate   : 48000
+2026-12-17 05:58:24.284 T:3523168   debug <general>:   Sample Format : AE_FMT_FLOAT
+2026-12-17 05:58:24.284 T:3523168   debug <general>:   Channel Count : 2
+2026-12-17 05:58:24.284 T:3523168   debug <general>:   Channel Layout: FL, FR
+2026-12-17 05:58:24.284 T:3523168   debug <general>:   Frames        : 512
+2026-12-17 05:58:24.284 T:3523168   debug <general>:   Frame Size    : 8
+2026-12-17 05:58:24.284 T:3523167   debug <general>: CActiveAE::ClearDiscardedBuffers - buffer pool deleted
+2026-12-17 05:58:24.290 T:3524251    info <general>: Skipped 1 duplicate messages..
+2026-12-17 05:58:24.290 T:3524251   debug <general>: CVideoPlayer::HandleMessages - player started 1
+2026-12-17 05:58:24.290 T:3524251   debug <general>: CVideoPlayer::SetCaching - caching state 3
+2026-12-17 05:58:24.290 T:3523257   debug <general>: OnAVChange: CApplication::OnAVChange
+2026-12-17 05:58:24.290 T:3524251   debug <general>: CDVDClock::SetSpeedAdjust - adjusted:0.000000
+2026-12-17 05:58:24.290 T:3524251   debug <general>: CVideoPlayer::SetCaching - caching state 0
+2026-12-17 05:58:24.290 T:3524251   debug <general>: CDVDClock::SetSpeedAdjust - adjusted:0.000000
+2026-12-17 05:58:24.290 T:3524251   debug <general>: VideoPlayer::Sync - Audio - pts: 298000.000000, cache: 390708.355983, totalcache: 642666.697502
+2026-12-17 05:58:24.290 T:3524251   debug <general>: VideoPlayer::Sync - Video - pts: 21000.000000, cache: 50000.000000, totalcache: 100000.000000
+2026-12-17 05:58:24.290 T:3524258   debug <general>: CVideoPlayerAudio - CDVDMsg::GENERAL_RESYNC(-92708.355983), level: 96, cache: 390708.355983
+2026-12-17 05:58:24.290 T:3524258   debug <general>: CDVDAudio::Resume - resume audio stream
+2026-12-17 05:58:24.290 T:3524257   debug <general>: CVideoPlayerVideo - CDVDMsg::GENERAL_RESYNC(-92708.355983)
+2026-12-17 05:58:24.290 T:3523167   debug <general>: ActiveAE - start sync of audio stream
+2026-12-17 05:58:24.290 T:3523289   debug <general>: OnAVStarted: CApplication::OnAVStarted
+2026-12-17 05:58:24.297 T:3523105   debug <general>: Activating window ID: 12005
+2026-12-17 05:58:24.297 T:3523105   debug <general>: ------ Window Deinit (Home.xml) ------
+2026-12-17 05:58:24.297 T:3523105   debug <general>: FreeVisualisation() done
+2026-12-17 05:58:24.297 T:3523105   debug <general>: ------ Window Init (VideoFullScreen.xml) ------
+2026-12-17 05:58:24.297 T:3523105    info <general>: Loading skin file: VideoFullScreen.xml, load type: KEEP_IN_MEMORY
+2026-12-17 05:58:24.299 T:3523105   debug <general>: Inhibiting OS screen saver
+2026-12-17 05:58:24.310 T:3523105   debug <general>: ------ Window Deinit (DialogBusy.xml) ------
+2026-12-17 05:58:24.388 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  z
+2026-12-17 05:58:24.388 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Server hello (2):
+2026-12-17 05:58:24.388 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   v������Fh�+kضm��C\�>�,r拮��� 8�I�{ͻL�R{��vts��"�c�R��n�ɢ1  . +  3 $   �����v#nr�N#n�5�����-���Ļ�K�
+2026-12-17 05:58:24.388 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  
+2026-12-17 05:58:24.388 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  $
+2026-12-17 05:58:24.388 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:24.388 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+2026-12-17 05:58:24.388 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:    
+2026-12-17 05:58:24.388 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:        h2
+2026-12-17 05:58:24.388 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: n
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Certificate (11):
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  Y  U o0�k0�S�}ax���D�+S�zgU0
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 	*�H��
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  0310	UUS10U
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Let's Encrypt10
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: UYR10
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 261020133344Z
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 270118133343Z010Umirrors.dotsrc.org0�"0
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 	*�H��
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  � 0�
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: � �:����	���;�d"�w�ڵ�����b ��Vw���+�U�Pu��8���8�,�B3"_YRd��^���k9ڡ� f�q�,,�^��	��Ku��U�p��}[��]���P�1[�h����O(M��{�	�_���C��a��-�
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: x��!(B�0P2����4�zwԩ27v S�U�:�l�A����O��ˣ���,\��u��#@�I�o!S��r�������7B>�y��N
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ^� ���0��0U��0U%0
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: +0U�0 0U�n���hx8Ș�i]ѢA0[0U#0�/5�F��@��y,Ux���h�03+'0%0#+0�http://yr1.i.lencr.org/0��U��0�dk-01.installer.hardenedbsd.org�ftp.openbsd.dk�kvaser.dotsrc.org�mirror.dotsrc.org�mirrors.dotsrc.org�mirrors.sunsite.dk0U 0
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 0g�0.U'0%0#�!��http://yr1.c.lencr.org/20.crl0�
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: +�y���� � u Lcܘ�����=ޮ��D�7{_���������&  �Y�)v   F0D F�݃>g�'�
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �0~�>9G�B�pH���6 /4�D�j��̖a�fX�L��U
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �|�^��E�  Ynl3���Yr�VȠ�ݐJv�=ڇ;8(<�Y  �Y�)�    :� H0F! �R�e{F)xD�QvT����.�q���n����,�F! �O�Y$~ol��2�d��'%��4�z��̧q��p�0
+2026-12-17 05:58:24.390 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 	*�H��
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  � =x��h��pQ���XzJ䉙\�d�z�`�yܶC��x��9J�k�����L�8Ց�#�x���G�F��;,us�f#/��q��_�a�����raM���vB)\b���S+1�+)g��S��R��O?G�!�FQ<�R[�<X�<������1l����u�m�S�a��p)c��D���@�1ո�p�h��y�ה׍�/��k<<�K�2åɹye��v�xG����_�GT��=�󌪱�8��0-�9  
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:    �0��0�à �S�_&��]�����N0
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 	*�H��
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  0.10	UUS1
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 0U
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ISRG10URoot YR0
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 250903000000Z
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 280902235959Z0310	UUS10U
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Let's Encrypt10
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: UYR10�"0
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 	*�H��
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  � 0�
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: � �X�_lBb��M<��]wP�&< AӵB,���y��[�d�R]tW$�?>��j�ݠs��6]@u���'k6΋='>�����.=��C!��t��.Al�6�!�E A0������qv� �9���/�HM��0�k� 7��
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �!���bL�e����W�����}��V�[������
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ��cM ���T���<����_I�D�����jU�*^3����� ��.eNe�cMy'��z\���ɻ6�*_oW$�2C��Z�tnn3 ���0��0U��0U%0
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: +0U�0� 0U/5�F��@��y,Ux���h�0U#0���[`�"m@(}?
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ���R�Q�02+&0$0"+0�http://yr.i.lencr.org/0U 0
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 0g�0'U 00���http://yr.c.lencr.org/0
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 	*�H��
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  � ���2��(5u��o������i_�8n�0�jm_�"���07y�k�+���]�)#��!�P-�:��p��tc���/u׈HP*a�Y�3{��z���J	����3��7x�ƺ>��[��D4*���K�(B��!�9
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 놤���M�=������ �R������yq���@U<��N��p��icQ�=n�S�#�X��cf�B@Hd�&�E�\��?��+���k� ���ƭe�V{�k�w8L�#Ŕ�6���Ԓf"�Ăk�wr�Y޳t�P��]rUc���'���B�@�,�����pܬD�1��#�˞�?U���H-����� ���-�kf)i��C�R'ؤ9%@�5��	�E7���R�J�0	I˦{\�y9]P�6��G%�E8d�{�J�
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: *�!5�ꊧ�r9XU՟��7���@� *��W��]9����t����D�+�?A�v�^KMp�[����C����<�)@�Ȑ�_�A�?���g�m?�   �0��0�ܠ �Km�٭|������i�0
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 	*�H��
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  0O10	UUS1)0'U
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  Internet Security Research Group10UISRG Root X10
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 260513000000Z
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 320902235959Z0.10	UUS1
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 0U
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ISRG10URoot YR0�"0
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 	*�H��
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  � 0�
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: � ��&s{�$�ub��៰�yN�A&ϕ�Q^�[���cb@C��Ŵ�@"H3\D�p�����
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ,�@X���?���]0�ˈ����a����s#���!�NW��	/��{+��������`����ǧ�$:�PM$>8���U/`���?���e���� H��B*�kVS��S�Xq��4��f��4��\���&�Y7�$׎����n<�7���TD;�; .A���83��+!���'^Y�� p�X��Y�����h��߶n� e�8Ou͉�u��&nV�[F�%/�9�\(�CϷ ����6�T��7a|	DV+��s�4���ݛwA!3W�,x�-�
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 螽?��Y��̊.�5pP@��sa�~�4��.C ��9�
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �� ��)!�GCR����g	�y��B.urIZT�}j
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Á3��G�y�S2&#��<�����j[$C[���>x<���8~��M��!hG�J�u�$B-��/��[c�i�
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �Pz<Q���G+l�z��~vDX���� ���0��0U�0U%0
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: +0U�0�0U��[`�"m@(}?
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ���R�Q�0U#0�y�Y�{���s���X��n02+&0$0"+0�http://x1.i.lencr.org/0U 0
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 0g�0'U 00���http://x1.c.lencr.org/0
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 	*�H��
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  � <������~}��c&��%#�-��owr(�	��_���R�-��9�0g��96��#�$���!R(�V�u���]�Uƪ�Auc�Uq�Y����O��A�&�-I�4�s��FͲ�Dq�hH����p%#�a��$�0����Uf�ˎ���>{
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �;2�v{��G&֣���!�B��\e���D&�42ygU�ho�׎`Y�y��ī7�Zv�>/��$���z�6��
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �?G�&���KC�
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ����,%9�e�ץ�rҿ��$˃B�oj6���J���BѪ�xnL&�v呒I�	,�ז1����w����S�.y�v�|�	:3~�Y��|<7^5�e��
+2026-12-17 05:58:24.391 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �uO���b1��dR�d�~/�O?n�Dc.i�KxE"�S|�k�F}G4�A�+��޽��)m�쭊�C c�fW(�3�C2/����H�B�C0�2/ﻫ��ǚ��V�L���*�<;�+��R�1q����	S���j.F �1�}7�����\K���`  
+2026-12-17 05:58:24.392 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:24.392 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:24.392 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+2026-12-17 05:58:24.392 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   N/-ᐓ{�ĉf5��I�"Z�B*g�@�4�L��OԱ|��fܻ8g^&�4����[�s�*�r5��h�m��΋�@��ē�8�u�Q�b���9#�62v�O�ݧ?�r��˅J���@ɘQ��8�]Zn�}�h�`_{(�.��[4:k���w��G�
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ���"h���ă|Kg,��M���\�Oc
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ���
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: RL����(M�����/
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: t�j���~�mX �6�z������(�(�����'�R�^��Q2 L�0
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  E
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Finished (20):
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   0��
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �1�jܜ26.JU)Q��(5�n�������r]m��Y���IZ�I5
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  E
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (OUT), TLS handshake, Finished (20):
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:   0F�̙C��f�`���,�(�㖓�������,�=�|�S|�"���
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - TEXT: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / [blank] / UNDEF
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - TEXT: ALPN: server accepted h2
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - TEXT: Server certificate:
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - TEXT:  subject: CN=mirrors.dotsrc.org
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - TEXT:  start date: Oct 20 13:33:44 2026 GMT
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - TEXT:  expire date: Jan 18 13:33:43 2027 GMT
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - TEXT:  subjectAltName: host "mirrors.dotsrc.org" matched cert's "mirrors.dotsrc.org"
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - TEXT:  issuer: C=US; O=Let's Encrypt; CN=YR1
+2026-12-17 05:58:24.393 T:3523290   debug <general>: Curl::Debug - TEXT:  SSL certificate verify ok.
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - TEXT:   Certificate level 0: Public key type ? (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - TEXT:   Certificate level 1: Public key type ? (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - TEXT:   Certificate level 2: Public key type ? (4096/128 Bits/secBits), signed using sha256WithRSAEncryption
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - TEXT:   Certificate level 3: Public key type ? (4096/128 Bits/secBits), signed using sha256WithRSAEncryption
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  Q
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - TEXT: using HTTP/2
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] OPENED stream for https://mirrors.dotsrc.org/kodi/addons/omega/metadata.common.fanart.tv/metadata.common.fanart.tv-3.6.5.zip
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [:method: HEAD]
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [:scheme: https]
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [:authority: mirrors.dotsrc.org]
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [:path: /kodi/addons/omega/metadata.common.fanart.tv/metadata.common.fanart.tv-3.6.5.zip]
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [user-agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b]
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [accept: */*]
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [accept-encoding: deflate, gzip]
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [accept-charset: UTF-8,*;q=0.8]
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  �
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: HEAD /kodi/addons/omega/metadata.common.fanart.tv/metadata.common.fanart.tv-3.6.5.zip HTTP/2
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Host: mirrors.dotsrc.org
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept: */*
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept-Encoding: deflate, gzip
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept-Charset: UTF-8,*;q=0.8
+2026-12-17 05:58:24.394 T:3523290   debug <general>: Curl::Debug - TEXT: Request completely sent off
+2026-12-17 05:58:24.400 T:3523167   debug <general>: ActiveAE::SyncStream - average error of 15.276398, start adjusting
+2026-12-17 05:58:24.400 T:3523167   debug <general>: ActiveAE::SyncStream - average error 5.276398 below threshold of 30.000000
+2026-12-17 05:58:24.619 T:3524257    info <general>: CDVDVideoCodecFFmpeg::CDropControl: calculated diff time: 41636
+2026-12-17 05:58:24.749 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  J
+2026-12-17 05:58:24.749 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:24.749 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   5  ��jN          �o�'�]�W�V���b��O^I_�F�iĨ
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  J
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   5  ���         rt�T�������FHb�����b[��Da���  
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  �
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - HEADER_IN: HTTP/2 200 
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - HEADER_IN: server: nginx/1.30.8
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - HEADER_IN: date: Thu, 17 Dec 2026 13:58:24 GMT
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-type: application/zip
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-length: 8347
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - HEADER_IN: last-modified: Sat, 10 Jan 2026 15:46:55 GMT
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - HEADER_IN: etag: "6962746f-209b"
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - HEADER_IN: x-frame-options: SAMEORIGIN
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - HEADER_IN: referrer-policy: strict-origin
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - HEADER_IN: accept-ranges: bytes
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  
+2026-12-17 05:58:24.750 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:24.751 T:3523290   debug <general>: Curl::Debug - TEXT: Connection #0 to host 127.0.0.1 left intact
+2026-12-17 05:58:24.751 T:3523290   debug <general>: CurlFile::Open - <https://mirrors.dotsrc.org/kodi/addons/omega/metadata.common.fanart.tv/metadata.common.fanart.tv-3.6.5.zip>
+2026-12-17 05:58:24.755 T:3523290   debug <general>: Curl::Debug - TEXT: Uses proxy env variable NO_PROXY == '127.0.0.1,localhost'
+2026-12-17 05:58:24.755 T:3523290   debug <general>: Curl::Debug - TEXT: Uses proxy env variable HTTPS_PROXY == 'http://127.0.0.1:6152'
+2026-12-17 05:58:24.756 T:3523290   debug <general>: Curl::Debug - TEXT:   Trying 127.0.0.1:6152...
+2026-12-17 05:58:24.766 T:3523290   debug <general>: Curl::Debug - TEXT: Connected to 127.0.0.1 () port 6152
+2026-12-17 05:58:24.766 T:3523290   debug <general>: Curl::Debug - TEXT: CONNECT tunnel: HTTP/1.1 negotiated
+2026-12-17 05:58:24.766 T:3523290   debug <general>: Curl::Debug - TEXT: allocate connect buffer
+2026-12-17 05:58:24.766 T:3523290   debug <general>: Curl::Debug - TEXT: Establish HTTP proxy tunnel to mirrors.dotsrc.org:443
+2026-12-17 05:58:24.766 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: CONNECT mirrors.dotsrc.org:443 HTTP/1.1
+2026-12-17 05:58:24.766 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Host: mirrors.dotsrc.org:443
+2026-12-17 05:58:24.766 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:24.766 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Proxy-Connection: Keep-Alive
+2026-12-17 05:58:24.767 T:3523290   debug <general>: Curl::Debug - HEADER_IN: HTTP/1.0 200 Connection established
+2026-12-17 05:58:24.767 T:3523290   debug <general>: Curl::Debug - TEXT: CONNECT phase completed
+2026-12-17 05:58:24.767 T:3523290   debug <general>: Curl::Debug - TEXT: CONNECT tunnel established, response 200
+2026-12-17 05:58:24.767 T:3523290   debug <general>: Curl::Debug - TEXT: SSL reusing session ID
+2026-12-17 05:58:24.767 T:3523290   debug <general>: Curl::Debug - TEXT: ALPN: curl offers h2,http/1.1
+2026-12-17 05:58:24.768 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  
+2026-12-17 05:58:24.768 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+2026-12-17 05:58:24.768 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  �s�N�.��ܐ�EJr��?��Q����� L2d�LD�؍��+~�<����?�o5�K� >�,�0 �̨̩̪�+�/ ��$�( k�#�' g�
+2026-12-17 05:58:24.768 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: � 9�	� 3 � � = < 5 / � u      mirrors.dotsrc.org    
+2026-12-17 05:58:24.768 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:   
+2026-12-17 05:58:24.768 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:         h2http/1.1       1   
+2026-12-17 05:58:24.768 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  0 .	
+2026-12-17 05:58:24.768 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  + 	 -  3 & $   ��S��Asv�8���其��W>=1�_�q  P                                                                                 ) [ &  rt�T�������FHb�����b[��Da������ 10�������@�fO��:z���2Q�
+2026-12-17 05:58:24.768 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: �L�7B��TgB�39=h�'�!P
+2026-12-17 05:58:26.650 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  �
+2026-12-17 05:58:26.650 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Server hello (2):
+2026-12-17 05:58:26.650 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   |���8��k����{�ć��z��Po�t$��� L2d�LD�؍��+~�<����?�o5�K�  4 +  3 $   ������0�q����UI��-k�7�nS���`C )   
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  $
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:    
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:        h2
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  E
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Finished (20):
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   0���6ML�>��v �08�=Y�8k*�H�j3��h�����ԀQű&�8
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  E
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (OUT), TLS handshake, Finished (20):
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:   0�M�8H36��
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: ]���ms	E�	���M�dǢ�E\ы±]FL=�Φ�p$�
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / [blank] / UNDEF
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: ALPN: server accepted h2
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: Server certificate:
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT:  subject: CN=mirrors.dotsrc.org
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT:  start date: Oct 20 13:33:44 2026 GMT
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT:  expire date: Jan 18 13:33:43 2027 GMT
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT:  subjectAltName: host "mirrors.dotsrc.org" matched cert's "mirrors.dotsrc.org"
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT:  issuer: C=US; O=Let's Encrypt; CN=YR1
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT:  SSL certificate verify ok.
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  Q
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: using HTTP/2
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] OPENED stream for https://mirrors.dotsrc.org/kodi/addons/omega/metadata.common.fanart.tv/metadata.common.fanart.tv-3.6.5.zip
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [:method: GET]
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [:scheme: https]
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [:authority: mirrors.dotsrc.org]
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [:path: /kodi/addons/omega/metadata.common.fanart.tv/metadata.common.fanart.tv-3.6.5.zip]
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [range: bytes=0-]
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [user-agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b]
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [accept: */*]
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [accept-encoding: deflate, gzip]
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [accept-charset: UTF-8,*;q=0.8]
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  �
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: GET /kodi/addons/omega/metadata.common.fanart.tv/metadata.common.fanart.tv-3.6.5.zip HTTP/2
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Host: mirrors.dotsrc.org
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Range: bytes=0-
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept: */*
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept-Encoding: deflate, gzip
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept-Charset: UTF-8,*;q=0.8
+2026-12-17 05:58:26.651 T:3523290   debug <general>: Curl::Debug - TEXT: Request completely sent off
+2026-12-17 05:58:27.111 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  J
+2026-12-17 05:58:27.112 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:27.112 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+2026-12-17 05:58:27.112 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   5  "�.B          FN:]������y���t�5�l0�~xȘ�m  
+2026-12-17 05:58:27.112 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  �
+2026-12-17 05:58:27.112 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:27.112 T:3523290   debug <general>: Curl::Debug - HEADER_IN: HTTP/2 206 
+2026-12-17 05:58:27.112 T:3523290   debug <general>: Curl::Debug - HEADER_IN: server: nginx/1.30.8
+2026-12-17 05:58:27.112 T:3523290   debug <general>: Curl::Debug - HEADER_IN: date: Thu, 17 Dec 2026 13:58:26 GMT
+2026-12-17 05:58:27.112 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-type: application/zip
+2026-12-17 05:58:27.112 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-length: 8347
+2026-12-17 05:58:27.112 T:3523290   debug <general>: Curl::Debug - HEADER_IN: last-modified: Sat, 10 Jan 2026 15:46:55 GMT
+2026-12-17 05:58:27.112 T:3523290   debug <general>: Curl::Debug - HEADER_IN: etag: "6962746f-209b"
+2026-12-17 05:58:27.112 T:3523290   debug <general>: Curl::Debug - HEADER_IN: x-frame-options: SAMEORIGIN
+2026-12-17 05:58:27.112 T:3523290   debug <general>: Curl::Debug - HEADER_IN: referrer-policy: strict-origin
+2026-12-17 05:58:27.113 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-range: bytes 0-8346/8347
+2026-12-17 05:58:27.113 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  �
+2026-12-17 05:58:27.113 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:27.113 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  
+2026-12-17 05:58:27.113 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:27.113 T:3523290   debug <general>: Curl::Debug - TEXT: Connection #0 to host 127.0.0.1 left intact
+2026-12-17 05:58:27.125 T:3523290   debug <general>: CAddonMgr::UnloadAddon: metadata.common.fanart.tv unloaded
+2026-12-17 05:58:27.127 T:3523290   debug <general>: CAddonDatabase: SELECT repo.id FROM repo .. took 0 ms
+2026-12-17 05:58:27.136 T:3523290   debug <general>: CAddonDatabase: query  SELECT addons.*, repo.addonID AS repoID FROM addons JOIN addonlinkrepo ON addons.id=addonlinkrepo.idAddon JOIN repo ON repo.id=addonlinkrepo.idRepo WHERE addonlinkrepo.idRepo IN (1) ORDER BY repo.addonID, addons.addonID returned 1106 rows in 9 ms
+2026-12-17 05:58:27.156 T:3523290   debug <general>: CAddonDatabase::GetAddons took 28 ms
+2026-12-17 05:58:27.158 T:3523290   debug <general>: Unpacking zip://special%3a%2f%2fhome%2faddons%2fpackages%2fmetadata.common.fanart.tv-3.6.5.zip/metadata.common.fanart.tv/ to /Users/user/Library/Application Support/Kodi/addons/temp/62a65214-85ff-488d-9a29-68ff944d5173
+2026-12-17 05:58:27.187 T:3523290   debug <general>: CAddonInfoBuilder::ParseXMLTypes: Binary addon found: peripheral.joystick
+2026-12-17 05:58:27.211 T:3523290   debug <general>: CAddonMgr::FindAddons: Addon 'metadata.common.fanart.tv' already present with version 3.6.3 at '/Users/user/.claude/jobs/731ce987/tmp/mackodi/mnt/Kodi.app/Contents/Resources/Kodi/addons/metadata.common.fanart.tv/' replaced with version 3.6.5 at '/Users/user/Library/Application Support/Kodi/addons/metadata.common.fanart.tv/'
+2026-12-17 05:58:27.212 T:3523290    info <general>: CAddonMgr::FindAddon: metadata.common.fanart.tv v3.6.5 installed
+2026-12-17 05:58:27.212 T:3523290   debug <general>: CAddonMgr: metadata.common.fanart.tv successfully loaded
+2026-12-17 05:58:27.212 T:3523257   debug <general>: ContextMenuManager: addon menus reloaded.
+2026-12-17 05:58:27.213 T:3523290   debug <general>: CurlFile::Open - <https://mirrors.kodi.tv/addons/omega/metadata.generic.albums/metadata.generic.albums-1.0.21.zip>
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - TEXT: Uses proxy env variable NO_PROXY == '127.0.0.1,localhost'
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - TEXT: Uses proxy env variable HTTPS_PROXY == 'http://127.0.0.1:6152'
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - TEXT: Re-using existing connection with proxy 127.0.0.1
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [7] OPENED stream for https://mirrors.kodi.tv/addons/omega/metadata.generic.albums/metadata.generic.albums-1.0.21.zip
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [7] [:method: GET]
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [7] [:scheme: https]
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [7] [:authority: mirrors.kodi.tv]
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [7] [:path: /addons/omega/metadata.generic.albums/metadata.generic.albums-1.0.21.zip]
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [7] [range: bytes=0-]
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [7] [user-agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b]
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [7] [accept: */*]
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [7] [accept-encoding: deflate, gzip]
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [7] [accept-charset: UTF-8,*;q=0.8]
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  V
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: GET /addons/omega/metadata.generic.albums/metadata.generic.albums-1.0.21.zip HTTP/2
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Host: mirrors.kodi.tv
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Range: bytes=0-
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept: */*
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept-Encoding: deflate, gzip
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept-Charset: UTF-8,*;q=0.8
+2026-12-17 05:58:27.213 T:3523290   debug <general>: Curl::Debug - TEXT: Request completely sent off
+2026-12-17 05:58:27.434 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �
+2026-12-17 05:58:27.435 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:27.435 T:3523290   debug <general>: Curl::Debug - HEADER_IN: HTTP/2 302 
+2026-12-17 05:58:27.435 T:3523290   debug <general>: Curl::Debug - HEADER_IN: date: Thu, 17 Dec 2026 13:58:27 GMT
+2026-12-17 05:58:27.435 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-type: text/html; charset=utf-8
+2026-12-17 05:58:27.435 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-length: 0
+2026-12-17 05:58:27.435 T:3523290   debug <general>: Curl::Debug - HEADER_IN: location: https://mirror.math.princeton.edu/pub/xbmc/addons/omega/metadata.generic.albums/metadata.generic.albums-1.0.21.zip
+2026-12-17 05:58:27.435 T:3523290   debug <general>: Curl::Debug - HEADER_IN: cache-control: no-cache
+2026-12-17 05:58:27.435 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-md5: p2N7htKQYa9t83bTQECa9Q==
+2026-12-17 05:58:27.435 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-sha1: g5bl2lipxxYE9Xuq3nTSV07olSA=
+2026-12-17 05:58:27.435 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-sha256: yFyEcmjDTojGPsotolcb1nW1QCJCsrPd0qGJXwC4qfE=
+2026-12-17 05:58:27.435 T:3523290   debug <general>: Curl::Debug - HEADER_IN: link: <https://ftp.halifax.rwth-aachen.de/xbmc/addons/omega/metadata.generic.albums/metadata.generic.albums-1.0.21.zip>; rel=duplicate; pri=1; geo=de
+2026-12-17 05:58:27.435 T:3523290   debug <general>: Curl::Debug - HEADER_IN: expires: Thu, 17 Dec 2026 13:58:26 GMT
+2026-12-17 05:58:27.436 T:3523290   debug <general>: Curl::Debug - HEADER_IN: x-frame-options: SAMEORIGIN
+2026-12-17 05:58:27.436 T:3523290   debug <general>: Curl::Debug - TEXT: Connection #0 to host 127.0.0.1 left intact
+2026-12-17 05:58:27.436 T:3523290   debug <general>: Resolved addon path https://mirrors.kodi.tv/addons/omega/metadata.generic.albums/metadata.generic.albums-1.0.21.zip to https://mirror.math.princeton.edu/pub/xbmc/addons/omega/metadata.generic.albums/metadata.generic.albums-1.0.21.zip hash c85c847268c34e88c63eca2da2571bd675b5402242b2b3ddd2a1895f00b8a9f1
+2026-12-17 05:58:27.438 T:3523290   debug <general>: easy_acquire - Created session to https://mirror.math.princeton.edu
+2026-12-17 05:58:27.441 T:3523290   debug <general>: Curl::Debug - TEXT: Uses proxy env variable NO_PROXY == '127.0.0.1,localhost'
+2026-12-17 05:58:27.442 T:3523290   debug <general>: Curl::Debug - TEXT: Uses proxy env variable HTTPS_PROXY == 'http://127.0.0.1:6152'
+2026-12-17 05:58:27.442 T:3523290   debug <general>: Curl::Debug - TEXT:   Trying 127.0.0.1:6152...
+2026-12-17 05:58:27.443 T:3523290   debug <general>: Curl::Debug - TEXT: Connected to 127.0.0.1 () port 6152
+2026-12-17 05:58:27.443 T:3523290   debug <general>: Curl::Debug - TEXT: CONNECT tunnel: HTTP/1.1 negotiated
+2026-12-17 05:58:27.443 T:3523290   debug <general>: Curl::Debug - TEXT: allocate connect buffer
+2026-12-17 05:58:27.443 T:3523290   debug <general>: Curl::Debug - TEXT: Establish HTTP proxy tunnel to mirror.math.princeton.edu:443
+2026-12-17 05:58:27.443 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: CONNECT mirror.math.princeton.edu:443 HTTP/1.1
+2026-12-17 05:58:27.443 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Host: mirror.math.princeton.edu:443
+2026-12-17 05:58:27.443 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:27.443 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Proxy-Connection: Keep-Alive
+2026-12-17 05:58:27.446 T:3523290   debug <general>: Curl::Debug - HEADER_IN: HTTP/1.0 200 Connection established
+2026-12-17 05:58:27.446 T:3523290   debug <general>: Curl::Debug - TEXT: CONNECT phase completed
+2026-12-17 05:58:27.446 T:3523290   debug <general>: Curl::Debug - TEXT: CONNECT tunnel established, response 200
+2026-12-17 05:58:27.447 T:3523290   debug <general>: Curl::Debug - TEXT: ALPN: curl offers h2,http/1.1
+2026-12-17 05:58:27.450 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  
+2026-12-17 05:58:27.450 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+2026-12-17 05:58:27.450 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  �U�v����A?�*X/���ܦ����
+2026-12-17 05:58:27.450 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: FACu "/x��p�c�lSgzʦK�ͅ*�m�
+2026-12-17 05:58:27.450 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: �� >�,�0 �̨̩̪�+�/ ��$�( k�#�' g�
+2026-12-17 05:58:27.450 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: � 9�	� 3 � � = < 5 / � u      mirror.math.princeton.edu    
+2026-12-17 05:58:27.452 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:   
+2026-12-17 05:58:27.452 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:         h2http/1.1       1   
+2026-12-17 05:58:27.452 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  0 .	
+2026-12-17 05:58:27.452 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  + 	 -  3 & $   @wL�P+��g�ؑ��C<��Ӯ�#P�)H�   �                                                                                                                                                                        
+2026-12-17 05:58:28.577 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  z
+2026-12-17 05:58:28.577 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Server hello (2):
+2026-12-17 05:58:28.578 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   v'���T���fk3��d->*����߫��#j� "/x��p�c�lSgzʦK�ͅ*�m�
+2026-12-17 05:58:28.578 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ��  . +  3 $   �]��]6fP�Z�Q�f�J`B�m,m��X.' 
+2026-12-17 05:58:28.578 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  
+2026-12-17 05:58:28.578 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  *
+2026-12-17 05:58:28.578 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:28.578 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+2026-12-17 05:58:28.578 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:           	http/1.1
+2026-12-17 05:58:28.578 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:28.578 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �
+2026-12-17 05:58:28.578 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:28.578 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Certificate (11):
+2026-12-17 05:58:28.578 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  
+2026-12-17 05:58:28.578 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: l  
+2026-12-17 05:58:28.578 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: h �0��0�(���&֚S�1o���=�0
+2026-12-17 05:58:28.578 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: *�H�=0310	UUS10U
+2026-12-17 05:58:28.578 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:28.579 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Let's Encrypt10
+2026-12-17 05:58:28.579 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: UYE10
+2026-12-17 05:58:28.579 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 261208165308Z
+2026-12-17 05:58:28.579 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 270308165307Z0$1"0 Umirror.math.princeton.edu0Y0*�H�=*�H�=B ۍ������K7�����'�!QM��'`��!3bh5pO�B
+2026-12-17 05:58:28.579 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ���tDg���P��g۲>Կ����)0�%0U��0U%0
+2026-12-17 05:58:28.579 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: +0U�0 0U\V�0�.\���^F�<���0U#0�� �G�����	*��7E���03+'0%0#+0�http://ye1.i.lencr.org/0$U0�mirror.math.princeton.edu0U 0
+2026-12-17 05:58:28.579 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 0g�0.U'0%0#�!��http://ye1.c.lencr.org/26.crl0�
+2026-12-17 05:58:28.579 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: +�y���� � w  ]-�u�HUx�/q��n�9})|��{���  �V�S6   H0F! �?Ri�i0c�:;��A��˂�X���X,3�;! ���!���3-j췢���E��	K�����s��  �� sNnG��@�Tf��c�CPqn�	N��
+2026-12-17 05:58:28.579 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   �V�V;    bZ�n H0F! �`�b`��t����L2I��M(U�L��l�q;�! �㐦v97�~/.�UH|8�#��I=���0
+2026-12-17 05:58:28.579 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: *�H�=i 0f1 �he�9C�L[��t���)�=Lm��g<�{�=x����4<���1 ��c=�m��H��Ƨ=N^��.�X
+2026-12-17 05:58:28.579 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: \��	�8H�W���y��-�   �0��0��]�p�1��\jz�
+2026-12-17 05:58:28.579 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �0
+2026-12-17 05:58:28.579 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: *�H�=0.10	UUS1
+2026-12-17 05:58:28.579 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 0U
+2026-12-17 05:58:28.583 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ISRG10URoot YE0
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 250903000000Z
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 280902235959Z0310	UUS10U
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Let's Encrypt10
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: UYE10v0*�H�=+� "b ePu�h����}+��T���h�W/?͜6�)f�`�OBr��$"���bcHi%�?_t�|�� �#G띻��R��f�3�p6��q��&�������0��0U��0U%0
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: +0U�0� 0U� �G�����	*��7E���0U#0���&Z��L�5c��#�:�V�OV02+&0$0"+0�http://ye.i.lencr.org/0U 0
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 0g�0'U 00���http://ye.c.lencr.org/0
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: *�H�=h 0e1 ��A�T��p�jJ�=�K��g	-譄8ɡ�{��_7x��r�x)woBu6}0X�D	o����9��F�T�����L�#�� �|�
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �wf�QʗY�jF�   �0��0�+� �!e�4�����ճp_�:0
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: *�H�=0O10	UUS1)0'U
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  Internet Security Research Group10UISRG Root X20
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 260513000000Z
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 320902235959Z0.10	UUS1
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 0U
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ISRG10URoot YE0v0*�H�=+� "b <����jq�h�#w��{�I9��L�b��0�|�D�1��N��Xְ�! ��3��7vo�$ܽ =8c,�Nsj���d��M�?.Hhy�5��>����0��0U�0U%0
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: +0U�0�0U��&Z��L�5c��#�:�V�OV0U#0�|B���KH;������m��r7�02+&0$0"+0�http://x2.i.lencr.org/0U 0
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 0g�0'U 00���http://x2.c.lencr.org/0
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: *�H�=i 0f1 �5�`��M��h��=g�ϳ���N�N
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: [���ew��
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: x�MF�1 �&��I���6%�^H��
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �$�L_�z�1~6g4r�T� �����i�:v   t0�p0�X�l��'�{��:ɀ��0
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 	*�H��
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  0O10	UUS1)0'U
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  Internet Security Research Group10UISRG Root X10
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 260513000000Z
+2026-12-17 05:58:28.584 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 320902235959Z0O10	UUS1)0'U
+2026-12-17 05:58:28.585 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  Internet Security Research Group10UISRG Root X20v0*�H�=+� "b ͛՟��
+2026-12-17 05:58:28.585 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �	J�J>\�w��g
+2026-12-17 05:58:28.585 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ���Z���q`ĺE������*����2���8��E�
+2026-12-17 05:58:28.585 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: jn� w�Q}"�
+2026-12-17 05:58:28.585 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: n�[w���A�9�u�hꣁ�0��0U�0U%0++0U�0�0U|B���KH;������m��r7�0U#0�y�Y�{���s���X��n02+&0$0"+0�http://x1.i.lencr.org/0U 0
+2026-12-17 05:58:28.585 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 0g�0'U 00���http://x1.c.lencr.org/0
+2026-12-17 05:58:28.585 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 	*�H��
+2026-12-17 05:58:28.585 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  � =�{���M�%tޥz>1]��޸�v�G��a�N��auM^���Ab�u9"$��ˣ�mϠ��eY�\�(�+��^�3��~g�G�Y;�F�M�m4�%�L�o���YB6�+]S`�6� >`s_l�����'&4���K#��!2��v�H�ԫ�,5>�t��牕F����f?u_y"���H�f'���tH]{�?n�%Di��i b��uy�@D8��n�R
+2026-12-17 05:58:28.585 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �Fp��}A\�Q���iY~t6����Ļ�ua��O�x����l�5*����E(0N�^������K����Q��aLw��ح�����ĝ
+2026-12-17 05:58:28.585 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �]y��1-�o��%��I���4�h�a���X�U��ھ0Br�sS�z�����U��KԠg2�#?����0/qX�w׸�n���苏��fE����w�H�YpF����
+2026-12-17 05:58:28.585 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 2���F����c�r����� �5%��v
+2026-12-17 05:58:28.585 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: H��e��M=&C��_ 80@"i��\��Deg\�l*'����
+2026-12-17 05:58:28.585 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �  
+2026-12-17 05:58:28.589 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  `
+2026-12-17 05:58:28.589 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:28.589 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+2026-12-17 05:58:28.589 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   K G0E! ˙V���D�!�Ie��ʊy�=��Au�c"V���� t'�s~fdI�#�g�ڭ���z�|�<Ҡ!��,U
+2026-12-17 05:58:28.589 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  E
+2026-12-17 05:58:28.589 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:28.589 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Finished (20):
+2026-12-17 05:58:28.589 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   0>�X����!^��tAV�a��@�q�^ƍ�e�U�#�vJ�l�5k@F�Z
+2026-12-17 05:58:28.589 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  
+2026-12-17 05:58:28.589 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  E
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (OUT), TLS handshake, Finished (20):
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:   0q!;J�5���\����65a�i��PbL3��X���A�����$�i���
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - TEXT: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / [blank] / UNDEF
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - TEXT: ALPN: server accepted http/1.1
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - TEXT: Server certificate:
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - TEXT:  subject: CN=mirror.math.princeton.edu
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - TEXT:  start date: Dec  8 16:53:08 2026 GMT
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - TEXT:  expire date: Mar  8 16:53:07 2027 GMT
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - TEXT:  subjectAltName: host "mirror.math.princeton.edu" matched cert's "mirror.math.princeton.edu"
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - TEXT:  issuer: C=US; O=Let's Encrypt; CN=YE1
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - TEXT:  SSL certificate verify ok.
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - TEXT:   Certificate level 0: Public key type ? (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - TEXT:   Certificate level 1: Public key type ? (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - TEXT:   Certificate level 2: Public key type ? (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - TEXT:   Certificate level 3: Public key type ? (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - TEXT: using HTTP/1.x
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: V
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: HEAD /pub/xbmc/addons/omega/metadata.generic.albums/metadata.generic.albums-1.0.21.zip HTTP/1.1
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Host: mirror.math.princeton.edu
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept: */*
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept-Encoding: deflate, gzip
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept-Charset: UTF-8,*;q=0.8
+2026-12-17 05:58:28.590 T:3523290   debug <general>: Curl::Debug - TEXT: Request completely sent off
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: :
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  %  ,��@        ���;�E����"ƈ�V:��"?�r�
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ����^�G��<(	��ַ^θ��3�lE�}���v�oyO���z�[�ԯ,�#p��D���7���ά9+{�$�ɏk��]�wN������끗f���'�^�>U������D��ݢu��Y���d���g֚/���;7aLb�Jv��n�	��DD^f9<�aU��Ҙ\�-�����O�A�G�+�җ)}Ⴍq�� '����B�X�=����:�#I?.��E��N��  
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: :
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  %  ,�19]       ���;�E����"ƈ�����wg/�l��f��:Q	7W%�k��C,�8�O	�i�dPr�N�6��J#��������p�Z�{esH8*�C��}�/K1��VZ�y���k��%�O,�s�j��#��亦^�o��Gy����It^���=��Y[pqc�_�^���s�f�ֱ�Dl;��.���o)��~rΓ�s/X�,q~p�'��@u�T�Q�e��Y�s8S����=3���V|+,4��+^�K�Y�^��~�ݙZn�5�	���  
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: "
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - HEADER_IN: HTTP/1.1 200 OK
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - HEADER_IN: Date: Thu, 17 Dec 2026 13:58:28 GMT
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - HEADER_IN: Server: Apache/2.4.62 (Red Hat Enterprise Linux) OpenSSL/3.5.10
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - HEADER_IN: Last-Modified: Sat, 14 Nov 2026 13:47:30 GMT
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - HEADER_IN: ETag: "25905-6603cc9310080"
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - HEADER_IN: Accept-Ranges: bytes
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - HEADER_IN: Content-Length: 153861
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - HEADER_IN: Content-Type: application/zip
+2026-12-17 05:58:28.852 T:3523290   debug <general>: Curl::Debug - TEXT: Connection #0 to host 127.0.0.1 left intact
+2026-12-17 05:58:28.852 T:3523290   debug <general>: CurlFile::Open - <https://mirror.math.princeton.edu/pub/xbmc/addons/omega/metadata.generic.albums/metadata.generic.albums-1.0.21.zip>
+2026-12-17 05:58:28.853 T:3523290   debug <general>: Curl::Debug - TEXT: Uses proxy env variable NO_PROXY == '127.0.0.1,localhost'
+2026-12-17 05:58:28.853 T:3523290   debug <general>: Curl::Debug - TEXT: Uses proxy env variable HTTPS_PROXY == 'http://127.0.0.1:6152'
+2026-12-17 05:58:28.853 T:3523290   debug <general>: Curl::Debug - TEXT:   Trying 127.0.0.1:6152...
+2026-12-17 05:58:28.853 T:3523290   debug <general>: Curl::Debug - TEXT: Connected to 127.0.0.1 () port 6152
+2026-12-17 05:58:28.853 T:3523290   debug <general>: Curl::Debug - TEXT: CONNECT tunnel: HTTP/1.1 negotiated
+2026-12-17 05:58:28.853 T:3523290   debug <general>: Curl::Debug - TEXT: allocate connect buffer
+2026-12-17 05:58:28.853 T:3523290   debug <general>: Curl::Debug - TEXT: Establish HTTP proxy tunnel to mirror.math.princeton.edu:443
+2026-12-17 05:58:28.854 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: CONNECT mirror.math.princeton.edu:443 HTTP/1.1
+2026-12-17 05:58:28.854 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Host: mirror.math.princeton.edu:443
+2026-12-17 05:58:28.854 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:28.854 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Proxy-Connection: Keep-Alive
+2026-12-17 05:58:28.859 T:3523290   debug <general>: Curl::Debug - HEADER_IN: HTTP/1.0 200 Connection established
+2026-12-17 05:58:28.859 T:3523290   debug <general>: Curl::Debug - TEXT: CONNECT phase completed
+2026-12-17 05:58:28.859 T:3523290   debug <general>: Curl::Debug - TEXT: CONNECT tunnel established, response 200
+2026-12-17 05:58:28.860 T:3523290   debug <general>: Curl::Debug - TEXT: SSL reusing session ID
+2026-12-17 05:58:28.860 T:3523290   debug <general>: Curl::Debug - TEXT: ALPN: curl offers h2,http/1.1
+2026-12-17 05:58:28.860 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: �
+2026-12-17 05:58:28.861 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+2026-12-17 05:58:28.861 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  ����n�JT��H1���C ���J��T*w ����L͌�4����煶�-�V�����V<� >�,�0 �̨̩̪�+�/ ��$�( k�#�' g�
+2026-12-17 05:58:28.861 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: � 9�	� 3 � � = < 5 / �       mirror.math.princeton.edu    
+2026-12-17 05:58:28.861 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:   
+2026-12-17 05:58:28.861 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:         h2http/1.1       1   
+2026-12-17 05:58:28.861 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  0 .	
+2026-12-17 05:58:28.861 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  + 	 -  3 & $   ��-'�E��MG3ܥ�MHU�
+2026-12-17 05:58:28.861 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: :�D��#s )K���;�E����"ƈ�����wg/�l��f��:Q	7W%�k��C,�8�O	�i�dPr�N�6��J#��������p�Z�{esH8*�C��}�/K1��VZ�y���k��%�O,�s�j��#��亦^�o��Gy����It^���=��Y[pqc�_�^���s�f�ֱ�Dl;��.���o)��~rΓ�s/X�,q~p�'��@u�T�Q�e��Y�s8S����=3���V|+,4��+^�K�Y�^��~�ݙZn�5�	����19] 10K��v������K|x���b?�g/Q�T�������ϻq�y��4�
+2026-12-17 05:58:29.194 T:3524257   debug <general>: CPtsTracker: detected pattern of length 1: 41666.67, frameduration: 41666.666667
+2026-12-17 05:58:29.667 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  �
+2026-12-17 05:58:29.667 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Server hello (2):
+2026-12-17 05:58:29.667 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   |��6����Z�-�^-�3d8"�v\��{��p>y ����L͌�4����煶�-�V�����V<�  4 +  3 $   �HVE'�t��-�LRnʡŝ��tmo6j:�3M )   
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  *
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:           	http/1.1
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  E
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Finished (20):
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   0vpm@��e�
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �rc8�x�J�l��r����e�*^O�1YS9��%7��'S
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  E
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (OUT), TLS handshake, Finished (20):
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:   0y�3�'.�McSW�e&������o�C��� ���u�[��t~�~Ur�
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - TEXT: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / [blank] / UNDEF
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - TEXT: ALPN: server accepted http/1.1
+2026-12-17 05:58:29.668 T:3523290   debug <general>: Curl::Debug - TEXT: Server certificate:
+2026-12-17 05:58:29.669 T:3523290   debug <general>: Curl::Debug - TEXT:  subject: CN=mirror.math.princeton.edu
+2026-12-17 05:58:29.669 T:3523290   debug <general>: Curl::Debug - TEXT:  start date: Dec  8 16:53:08 2026 GMT
+2026-12-17 05:58:29.669 T:3523290   debug <general>: Curl::Debug - TEXT:  expire date: Mar  8 16:53:07 2027 GMT
+2026-12-17 05:58:29.669 T:3523290   debug <general>: Curl::Debug - TEXT:  subjectAltName: host "mirror.math.princeton.edu" matched cert's "mirror.math.princeton.edu"
+2026-12-17 05:58:29.669 T:3523290   debug <general>: Curl::Debug - TEXT:  issuer: C=US; O=Let's Encrypt; CN=YE1
+2026-12-17 05:58:29.669 T:3523290   debug <general>: Curl::Debug - TEXT:  SSL certificate verify ok.
+2026-12-17 05:58:29.669 T:3523290   debug <general>: Curl::Debug - TEXT: using HTTP/1.x
+2026-12-17 05:58:29.669 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: f
+2026-12-17 05:58:29.669 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:29.669 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: GET /pub/xbmc/addons/omega/metadata.generic.albums/metadata.generic.albums-1.0.21.zip HTTP/1.1
+2026-12-17 05:58:29.669 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Host: mirror.math.princeton.edu
+2026-12-17 05:58:29.669 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Range: bytes=0-
+2026-12-17 05:58:29.670 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:29.670 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept: */*
+2026-12-17 05:58:29.670 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept-Encoding: deflate, gzip
+2026-12-17 05:58:29.670 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept-Charset: UTF-8,*;q=0.8
+2026-12-17 05:58:29.670 T:3523290   debug <general>: Curl::Debug - TEXT: Request completely sent off
+2026-12-17 05:58:29.949 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: :
+2026-12-17 05:58:29.949 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:29.949 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+2026-12-17 05:58:29.949 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  %  ,f��        ���;�E����"ƈ���Ѿ,+�4f�b�PXNYqU|t^DyY�5`�k�k���ي�>��i4�_&E�,�UWk"��_d�tn?h ��V�[(�c�ͽ%'	�VWe����~�*l����5���*t�QN���4�p�g�QU�|[������u�<Z�!��yyh�KI�E}�gr�CR����B��ɠ>��.��]��z=J��E�Qit�sYͥ,�.���%�e�����u�y$����dq7�9�*������TԜ'	k-u�Z�$���  
+2026-12-17 05:58:29.949 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  
+2026-12-17 05:58:30.025 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.026 T:3523290   debug <general>: Curl::Debug - HEADER_IN: HTTP/1.1 206 Partial Content
+2026-12-17 05:58:30.026 T:3523290   debug <general>: Curl::Debug - HEADER_IN: Date: Thu, 17 Dec 2026 13:58:29 GMT
+2026-12-17 05:58:30.026 T:3523290   debug <general>: Curl::Debug - HEADER_IN: Server: Apache/2.4.62 (Red Hat Enterprise Linux) OpenSSL/3.5.10
+2026-12-17 05:58:30.026 T:3523290   debug <general>: Curl::Debug - HEADER_IN: Last-Modified: Sat, 14 Nov 2026 13:47:30 GMT
+2026-12-17 05:58:30.026 T:3523290   debug <general>: Curl::Debug - HEADER_IN: ETag: "25905-6603cc9310080"
+2026-12-17 05:58:30.026 T:3523290   debug <general>: Curl::Debug - HEADER_IN: Accept-Ranges: bytes
+2026-12-17 05:58:30.026 T:3523290   debug <general>: Curl::Debug - HEADER_IN: Content-Length: 153861
+2026-12-17 05:58:30.026 T:3523290   debug <general>: Curl::Debug - HEADER_IN: Content-Range: bytes 0-153860/153861
+2026-12-17 05:58:30.026 T:3523290   debug <general>: Curl::Debug - HEADER_IN: Content-Type: application/zip
+2026-12-17 05:58:30.128 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.210 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.210 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.228 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.228 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.228 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.228 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.275 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.275 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.275 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.275 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.357 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.357 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.358 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.358 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.358 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.358 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.358 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.358 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.426 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.426 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.426 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.426 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.427 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.427 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.427 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.427 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.479 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.479 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.481 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.481 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.482 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.482 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.482 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.482 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q
+2026-12-17 05:58:30.482 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.482 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �
+2026-12-17 05:58:30.482 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.482 T:3523290   debug <general>: Curl::Debug - TEXT: Connection #0 to host 127.0.0.1 left intact
+2026-12-17 05:58:30.495 T:3523290   debug <general>: CAddonMgr::UnloadAddon: metadata.generic.albums unloaded
+2026-12-17 05:58:30.495 T:3523290   debug <general>: CAddonDatabase: SELECT repo.id FROM repo .. took 0 ms
+2026-12-17 05:58:30.499 T:3523290   debug <general>: CAddonDatabase: query  SELECT addons.*, repo.addonID AS repoID FROM addons JOIN addonlinkrepo ON addons.id=addonlinkrepo.idAddon JOIN repo ON repo.id=addonlinkrepo.idRepo WHERE addonlinkrepo.idRepo IN (1) ORDER BY repo.addonID, addons.addonID returned 1106 rows in 3 ms
+2026-12-17 05:58:30.521 T:3523290   debug <general>: CAddonDatabase::GetAddons took 26 ms
+2026-12-17 05:58:30.525 T:3523290   debug <general>: Unpacking zip://special%3a%2f%2fhome%2faddons%2fpackages%2fmetadata.generic.albums-1.0.21.zip/metadata.generic.albums/ to /Users/user/Library/Application Support/Kodi/addons/temp/499ea455-c155-4bcd-98d4-c2ebdc72c9f6
+2026-12-17 05:58:30.566 T:3523290   debug <general>: CAddonInfoBuilder::ParseXMLTypes: Binary addon found: peripheral.joystick
+2026-12-17 05:58:30.569 T:3523290   debug <general>: CAddonMgr::FindAddons: Addon 'metadata.common.fanart.tv' already present with version 3.6.3 at '/Users/user/.claude/jobs/731ce987/tmp/mackodi/mnt/Kodi.app/Contents/Resources/Kodi/addons/metadata.common.fanart.tv/' replaced with version 3.6.5 at '/Users/user/Library/Application Support/Kodi/addons/metadata.common.fanart.tv/'
+2026-12-17 05:58:30.569 T:3523290   debug <general>: CAddonMgr::FindAddons: Addon 'metadata.generic.albums' already present with version 1.0.14 at '/Users/user/.claude/jobs/731ce987/tmp/mackodi/mnt/Kodi.app/Contents/Resources/Kodi/addons/metadata.generic.albums/' replaced with version 1.0.21 at '/Users/user/Library/Application Support/Kodi/addons/metadata.generic.albums/'
+2026-12-17 05:58:30.570 T:3523290    info <general>: CAddonMgr::FindAddon: metadata.generic.albums v1.0.21 installed
+2026-12-17 05:58:30.570 T:3523290   debug <general>: CAddonMgr: metadata.generic.albums successfully loaded
+2026-12-17 05:58:30.570 T:3523289   debug <general>: ContextMenuManager: addon menus reloaded.
+2026-12-17 05:58:30.570 T:3523290   debug <general>: LocalizeStrings: loaded 19 strings from file /Users/user/Library/Application Support/Kodi/addons/metadata.generic.albums/resources/language/resource.language.en_gb/strings.po
+2026-12-17 05:58:30.571 T:3523290   debug <general>: CurlFile::Open - <https://mirrors.kodi.tv/addons/omega/metadata.generic.artists/metadata.generic.artists-1.0.21.zip>
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - TEXT: Uses proxy env variable NO_PROXY == '127.0.0.1,localhost'
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - TEXT: Uses proxy env variable HTTPS_PROXY == 'http://127.0.0.1:6152'
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - TEXT: Re-using existing connection with proxy 127.0.0.1
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [9] OPENED stream for https://mirrors.kodi.tv/addons/omega/metadata.generic.artists/metadata.generic.artists-1.0.21.zip
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [9] [:method: GET]
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [9] [:scheme: https]
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [9] [:authority: mirrors.kodi.tv]
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [9] [:path: /addons/omega/metadata.generic.artists/metadata.generic.artists-1.0.21.zip]
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [9] [range: bytes=0-]
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [9] [user-agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b]
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [9] [accept: */*]
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [9] [accept-encoding: deflate, gzip]
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [9] [accept-charset: UTF-8,*;q=0.8]
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  W
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: GET /addons/omega/metadata.generic.artists/metadata.generic.artists-1.0.21.zip HTTP/2
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Host: mirrors.kodi.tv
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Range: bytes=0-
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept: */*
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept-Encoding: deflate, gzip
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept-Charset: UTF-8,*;q=0.8
+2026-12-17 05:58:30.571 T:3523290   debug <general>: Curl::Debug - TEXT: Request completely sent off
+2026-12-17 05:58:30.794 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �
+2026-12-17 05:58:30.794 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:30.794 T:3523290   debug <general>: Curl::Debug - HEADER_IN: HTTP/2 302 
+2026-12-17 05:58:30.794 T:3523290   debug <general>: Curl::Debug - HEADER_IN: date: Thu, 17 Dec 2026 13:58:30 GMT
+2026-12-17 05:58:30.794 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-type: text/html; charset=utf-8
+2026-12-17 05:58:30.794 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-length: 0
+2026-12-17 05:58:30.794 T:3523290   debug <general>: Curl::Debug - HEADER_IN: location: https://ftp.halifax.rwth-aachen.de/xbmc/addons/omega/metadata.generic.artists/metadata.generic.artists-1.0.21.zip
+2026-12-17 05:58:30.794 T:3523290   debug <general>: Curl::Debug - HEADER_IN: cache-control: no-cache
+2026-12-17 05:58:30.794 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-md5: QU1s8gnknEseVdHgdkS0Eg==
+2026-12-17 05:58:30.794 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-sha1: VkrBdX57t5cZGVDBRj5TrslZZ7Y=
+2026-12-17 05:58:30.794 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-sha256: JAFc7/x6yBD307hVCkRQRJi3s6j3tXW8HK/BhNmeAqY=
+2026-12-17 05:58:30.794 T:3523290   debug <general>: Curl::Debug - HEADER_IN: link: <https://mirror.hro.nl/xbmc/addons/omega/metadata.generic.artists/metadata.generic.artists-1.0.21.zip>; rel=duplicate; pri=1; geo=nl
+2026-12-17 05:58:30.794 T:3523290   debug <general>: Curl::Debug - HEADER_IN: expires: Thu, 17 Dec 2026 13:58:29 GMT
+2026-12-17 05:58:30.794 T:3523290   debug <general>: Curl::Debug - HEADER_IN: x-frame-options: SAMEORIGIN
+2026-12-17 05:58:30.795 T:3523290   debug <general>: Curl::Debug - TEXT: Connection #0 to host 127.0.0.1 left intact
+2026-12-17 05:58:30.795 T:3523290   debug <general>: Resolved addon path https://mirrors.kodi.tv/addons/omega/metadata.generic.artists/metadata.generic.artists-1.0.21.zip to https://ftp.halifax.rwth-aachen.de/xbmc/addons/omega/metadata.generic.artists/metadata.generic.artists-1.0.21.zip hash 24015ceffc7ac810f7d3b8550a44504498b7b3a8f7b575bc1cafc184d99e02a6
+2026-12-17 05:58:30.798 T:3523290   debug <general>: easy_acquire - Created session to https://ftp.halifax.rwth-aachen.de
+2026-12-17 05:58:30.798 T:3523290   debug <general>: Curl::Debug - TEXT: Uses proxy env variable NO_PROXY == '127.0.0.1,localhost'
+2026-12-17 05:58:30.798 T:3523290   debug <general>: Curl::Debug - TEXT: Uses proxy env variable HTTPS_PROXY == 'http://127.0.0.1:6152'
+2026-12-17 05:58:30.798 T:3523290   debug <general>: Curl::Debug - TEXT:   Trying 127.0.0.1:6152...
+2026-12-17 05:58:30.798 T:3523290   debug <general>: Curl::Debug - TEXT: Connected to 127.0.0.1 () port 6152
+2026-12-17 05:58:30.798 T:3523290   debug <general>: Curl::Debug - TEXT: CONNECT tunnel: HTTP/1.1 negotiated
+2026-12-17 05:58:30.798 T:3523290   debug <general>: Curl::Debug - TEXT: allocate connect buffer
+2026-12-17 05:58:30.798 T:3523290   debug <general>: Curl::Debug - TEXT: Establish HTTP proxy tunnel to ftp.halifax.rwth-aachen.de:443
+2026-12-17 05:58:30.798 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: CONNECT ftp.halifax.rwth-aachen.de:443 HTTP/1.1
+2026-12-17 05:58:30.798 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Host: ftp.halifax.rwth-aachen.de:443
+2026-12-17 05:58:30.798 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:30.798 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Proxy-Connection: Keep-Alive
+2026-12-17 05:58:30.800 T:3523290   debug <general>: Curl::Debug - HEADER_IN: HTTP/1.0 200 Connection established
+2026-12-17 05:58:30.800 T:3523290   debug <general>: Curl::Debug - TEXT: CONNECT phase completed
+2026-12-17 05:58:30.800 T:3523290   debug <general>: Curl::Debug - TEXT: CONNECT tunnel established, response 200
+2026-12-17 05:58:30.800 T:3523290   debug <general>: Curl::Debug - TEXT: ALPN: curl offers h2,http/1.1
+2026-12-17 05:58:30.800 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  
+2026-12-17 05:58:30.800 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+2026-12-17 05:58:30.800 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  �X��iy�SD�\a�&�U����z�:!d��щ 1-�d�,�j�
+2026-12-17 05:58:30.800 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: h<�Cd���"�~�/���]o >�,�0 �̨̩̪�+�/ ��$�( k�#�' g�
+2026-12-17 05:58:30.800 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: � 9�	� 3 � � = < 5 / � u      ftp.halifax.rwth-aachen.de    
+2026-12-17 05:58:30.800 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:   
+2026-12-17 05:58:30.800 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:         h2http/1.1       1   
+2026-12-17 05:58:30.800 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  0 .	
+2026-12-17 05:58:30.800 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  + 	 -  3 & $   ����״E�M�Z���?ҢV�x f�G�&��8  �                                                                                                                                                                       
+2026-12-17 05:58:31.493 T:3524395 warning <general>: DARWINOSX: underflow (0 vs 4096 bytes)
+2026-12-17 05:58:31.683 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  z
+2026-12-17 05:58:31.683 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Server hello (2):
+2026-12-17 05:58:31.684 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   vQH��f}�HPk�>�-tn�G�ADeN<fo�� 1-�d�,�j�
+2026-12-17 05:58:31.684 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: h<�Cd���"�~�/���]o  . +  3 $   �&�  G(g�Q��1�;>!�GI3���d�p�f
+2026-12-17 05:58:31.685 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  
+2026-12-17 05:58:31.685 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  :
+2026-12-17 05:58:31.685 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:31.685 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+2026-12-17 05:58:31.685 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   % #     
+2026-12-17 05:58:31.685 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   �         h2
+2026-12-17 05:58:31.685 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �
+2026-12-17 05:58:31.685 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:31.685 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Certificate (11):
+2026-12-17 05:58:31.685 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  �  � �0��0�W�-�U3ѳk1��ѻ90
+2026-12-17 05:58:31.685 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: *�H�=0`10	UGR1705U
+2026-12-17 05:58:31.685 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: .Hellenic Academic and Research Institutions CA10UGEANT TLS ECC 10
+2026-12-17 05:58:31.685 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 260821065019Z
+2026-12-17 05:58:31.685 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 270308065018Z0q10	UDE10UNordrhein-Westfalen10U
+2026-12-17 05:58:31.685 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: RWTH Aachen University1#0!Uftp.halifax.rwth-aachen.de0Y0*�H�=*�H�=B n��N�5��*YW���f���������k���|ý?[r��Qjd_K�?wm�5Q)�kt�W�=���r���0��0U�0 0U#0������Z�[^]^�ڜ�0H+<0:08+0�,http://crt.harica.gr/HARICA-GEANT-TLS-E1.cer0%U0�ftp.halifax.rwth-aachen.de0-U &0$0g�0 �z0+��0U%0++0=U60402�0�.�,http://crl.harica.gr/HARICA-GEANT-TLS-E1.crl0U���Ň4�GnPk!�� 0U��0�|
+2026-12-17 05:58:31.685 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: +�y�l�hf u `L��zw_���
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ș�}��R��w;���  �#�0   F0D �[/�o5$�:t�����Vj�ѫy�E��_� 3�3Γ�-��c��`Me8wA����� u F�9g�
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �F��o=���v��� �W�U��СٶF  �#�[   F0D ����$���[y����.�4!��Uj�v�P �Hq�W*�kA�l�.G�;�Q����p��~� v D½�d��J�
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Z��5� ��h*D׵f  �#�$   G0E  W�
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ��<Ij\�_�%�bc�w����[�2��! �eF�v[���3�|�9���ڬ%���)h�K�0
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: *�H�=g 0d0��R`C��.��J�=p��N��>ŉѷ8��j���.�����-.�p04�rP$c��(EV��'�m�V.a-v�Eu,p�s�����_#pG��a   ;0�70���B���&��Z@a�0
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: *�H�=0l10	UGR1705U
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: .Hellenic Academic and Research Institutions CA1$0"UHARICA TLS ECC Root CA 20210
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 250103111421Z
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 391231111420Z0`10	UGR1705U
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: .Hellenic Academic and Research Institutions CA10UGEANT TLS ECC 10v0*�H�=+� "b OX�!і�R�[-^���f������g�v��DN�N��Q�#�|<
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �H�=�=��!��_s?4��`�
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: >�[���v�*���Y�{l���n ���-0�)0U�0� 0U#0��S���Ѫ��o���n�0M+A0?0=+0�1http://crt.harica.gr/HARICA-TLS-Root-2021-ECC.cer0U 
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 00U  0U%0++0BU;0907�5�3�1http://crl.harica.gr/HARICA-TLS-Root-2021-ECC.crl0U�����Z�[^]^�ڜ�0U��0
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: *�H�=i 0f1 �3Wi���ka�`
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: Q7,�����'qklͫA��sn1$���v9��1 ��$�Tz]����hX�a�v��`����Cga�o�U%_�����tH1���   0�{0��q`'ȅzsT-�Ql.�0
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: *�H�=0��10	UGR10
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: UAthens1D0BU
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ;Hellenic Academic and Research Institutions Cert. Authority1D0BU;Hellenic Academic and Research Institutions ECC RootCA 20150
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 210902074437Z
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 290831074436Z0l10	UGR1705U
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: .Hellenic Academic and Research Institutions CA1$0"UHARICA TLS ECC Root CA 20210v0*�H�=+� "b 8�����z��I:����;(��rme G����&k�K�l
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �^�U��0�4�4XW�S�0٩�t�QXI1̘N`�u�r��O�%*�x-��AX�r�����'0�#0U�0�0U#0��"��$������� ��*0O+C0A0?+0�3http://repo.harica.gr/certs/HaricaECCRootCA2015.crt0U 
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 00U  0U%0++0=U60402�0�.�,http://crl.harica.gr/HaricaECCRootCA2015.crl0U�S���Ѫ��o���n�0U��0
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: *�H�=h 0e1 �s�`A^�
+2026-12-17 05:58:31.686 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: C�w��'C(����%[>ߞ�j�y��y�*�9c��Z��0�!��L`%�=;�H���zz�S�O���ۇ�=JH�����r�G7�k���  
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  _
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   J F0D x��4���a)�B�dD>�i�|��~��H��r c�.����+�
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: DnNH=�[	]e���|n�M��E
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  E
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Finished (20):
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   0�3���-�)�*�$��n�R;�{�'�d��O*�h:�]B��>;c�(�
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  E
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (OUT), TLS handshake, Finished (20):
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:   0sI����7�?��ӻ�Q��D���sq8Xv���M�n��w"��
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - TEXT: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / [blank] / UNDEF
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - TEXT: ALPN: server accepted h2
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - TEXT: Server certificate:
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - TEXT:  subject: C=DE; ST=Nordrhein-Westfalen; O=RWTH Aachen University; CN=ftp.halifax.rwth-aachen.de
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - TEXT:  start date: Aug 21 06:50:19 2026 GMT
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - TEXT:  expire date: Mar  8 06:50:18 2027 GMT
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - TEXT:  subjectAltName: host "ftp.halifax.rwth-aachen.de" matched cert's "ftp.halifax.rwth-aachen.de"
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - TEXT:  issuer: C=GR; O=Hellenic Academic and Research Institutions CA; CN=GEANT TLS ECC 1
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - TEXT:  SSL certificate verify ok.
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - TEXT:   Certificate level 0: Public key type ? (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - TEXT:   Certificate level 1: Public key type ? (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+2026-12-17 05:58:31.689 T:3523290   debug <general>: Curl::Debug - TEXT:   Certificate level 2: Public key type ? (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+2026-12-17 05:58:31.690 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  Q
+2026-12-17 05:58:31.690 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:31.690 T:3523290   debug <general>: Curl::Debug - TEXT: using HTTP/2
+2026-12-17 05:58:31.690 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] OPENED stream for https://ftp.halifax.rwth-aachen.de/xbmc/addons/omega/metadata.generic.artists/metadata.generic.artists-1.0.21.zip
+2026-12-17 05:58:31.690 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [:method: HEAD]
+2026-12-17 05:58:31.690 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [:scheme: https]
+2026-12-17 05:58:31.690 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [:authority: ftp.halifax.rwth-aachen.de]
+2026-12-17 05:58:31.690 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [:path: /xbmc/addons/omega/metadata.generic.artists/metadata.generic.artists-1.0.21.zip]
+2026-12-17 05:58:31.690 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [user-agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b]
+2026-12-17 05:58:31.690 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [accept: */*]
+2026-12-17 05:58:31.690 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [accept-encoding: deflate, gzip]
+2026-12-17 05:58:31.690 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [accept-charset: UTF-8,*;q=0.8]
+2026-12-17 05:58:31.690 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  �
+2026-12-17 05:58:31.690 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:31.690 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: HEAD /xbmc/addons/omega/metadata.generic.artists/metadata.generic.artists-1.0.21.zip HTTP/2
+2026-12-17 05:58:31.691 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Host: ftp.halifax.rwth-aachen.de
+2026-12-17 05:58:31.691 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:31.691 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept: */*
+2026-12-17 05:58:31.691 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept-Encoding: deflate, gzip
+2026-12-17 05:58:31.691 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept-Charset: UTF-8,*;q=0.8
+2026-12-17 05:58:31.691 T:3523290   debug <general>: Curl::Debug - TEXT: Request completely sent off
+2026-12-17 05:58:32.039 T:3525315   debug <CWebserver[8099]>: request received for /jsonrpc
+2026-12-17 05:58:32.042 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: *
+2026-12-17 05:58:32.042 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:32.042 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+2026-12-17 05:58:32.042 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:    ,uϱ.         �hE�!���Ӄ������>�~y@��O<% !�EC�߽F���6����@�nɼfb���
+2026-12-17 05:58:32.042 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 潋��Y�e�n�-^�"�=\��~������Cћ���+��6n+�W��.����M���x�
+2026-12-17 05:58:32.042 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: ��/ҳ�c�%V]�������k�z/�:�4�v�LRu��,ؖne0�y�.#M~�t�,��*�6A�j��r�Φ^	��(4���4��+�p��ib=���w\�J%]:���S���>C�A�
+2026-12-17 05:58:32.042 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: fC  
+2026-12-17 05:58:32.042 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: *
+2026-12-17 05:58:32.042 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:32.042 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+2026-12-17 05:58:32.042 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:    ,�r        �hE�!���Ӄ��+�2�fO���<.��!�֓��4g<kt�$?jm2[
+2026-12-17 05:58:32.042 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 0,@��+����Z�k<�[w�3�릫�J0�V
+2026-12-17 05:58:32.042 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �
+2026-12-17 05:58:32.042 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: w�jL>ןΤ�{.�d�/y��@AJFG�L�oh������;]?j�ӑX@KI�&
+2026-12-17 05:58:32.042 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: /L��S�YH�"FA�{64Dө�p�I�F��&�HT�?Q&�3+o��f�pP�{ ��$�%+��aJiF��Lb��<���x���nw%
+2026-12-17 05:58:32.042 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �a�4�mU�(����  
+2026-12-17 05:58:32.043 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  �
+2026-12-17 05:58:32.043 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:32.043 T:3523290   debug <general>: Curl::Debug - HEADER_IN: HTTP/2 200 
+2026-12-17 05:58:32.043 T:3523290   debug <general>: Curl::Debug - HEADER_IN: server: nginx/1.26.3
+2026-12-17 05:58:32.043 T:3523290   debug <general>: Curl::Debug - HEADER_IN: date: Thu, 17 Dec 2026 13:58:31 GMT
+2026-12-17 05:58:32.043 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-type: application/zip
+2026-12-17 05:58:32.044 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-length: 156191
+2026-12-17 05:58:32.044 T:3523290   debug <general>: Curl::Debug - HEADER_IN: last-modified: Sat, 14 Nov 2026 13:47:30 GMT
+2026-12-17 05:58:32.044 T:3523290   debug <general>: Curl::Debug - HEADER_IN: alt-svc: h3=":443"; ma=86400
+2026-12-17 05:58:32.044 T:3523290   debug <general>: Curl::Debug - HEADER_IN: accept-ranges: bytes
+2026-12-17 05:58:32.044 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  
+2026-12-17 05:58:32.044 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:32.045 T:3523290   debug <general>: Curl::Debug - TEXT: Connection #0 to host 127.0.0.1 left intact
+2026-12-17 05:58:32.049 T:3523290   debug <general>: CurlFile::Open - <https://ftp.halifax.rwth-aachen.de/xbmc/addons/omega/metadata.generic.artists/metadata.generic.artists-1.0.21.zip>
+2026-12-17 05:58:32.052 T:3523290   debug <general>: Curl::Debug - TEXT: Uses proxy env variable NO_PROXY == '127.0.0.1,localhost'
+2026-12-17 05:58:32.052 T:3523290   debug <general>: Curl::Debug - TEXT: Uses proxy env variable HTTPS_PROXY == 'http://127.0.0.1:6152'
+2026-12-17 05:58:32.055 T:3523290   debug <general>: Curl::Debug - TEXT:   Trying 127.0.0.1:6152...
+2026-12-17 05:58:32.055 T:3523290   debug <general>: Curl::Debug - TEXT: Connected to 127.0.0.1 () port 6152
+2026-12-17 05:58:32.055 T:3523290   debug <general>: Curl::Debug - TEXT: CONNECT tunnel: HTTP/1.1 negotiated
+2026-12-17 05:58:32.056 T:3523290   debug <general>: Curl::Debug - TEXT: allocate connect buffer
+2026-12-17 05:58:32.056 T:3523290   debug <general>: Curl::Debug - TEXT: Establish HTTP proxy tunnel to ftp.halifax.rwth-aachen.de:443
+2026-12-17 05:58:32.056 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: CONNECT ftp.halifax.rwth-aachen.de:443 HTTP/1.1
+2026-12-17 05:58:32.056 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Host: ftp.halifax.rwth-aachen.de:443
+2026-12-17 05:58:32.056 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:32.056 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Proxy-Connection: Keep-Alive
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - HEADER_IN: HTTP/1.0 200 Connection established
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - TEXT: CONNECT phase completed
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - TEXT: CONNECT tunnel established, response 200
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - TEXT: SSL reusing session ID
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - TEXT: ALPN: curl offers h2,http/1.1
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: �
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  ��Fw�>��`�7����t�.+xz,���v���57 ᒉ_^��ݴ�ݐ���U�~eQ $�lT�*� >�,�0 �̨̩̪�+�/ ��$�( k�#�' g�
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: � 9�	� 3 � � = < 5 / � 	      ftp.halifax.rwth-aachen.de    
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:   
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:         h2http/1.1       1   
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  0 .	
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  + 	 -  3 & $   ��xJأk��fU�Y�bө��- ^Cr���e�d ); �hE�!���Ӄ��+�2�fO���<.��!�֓��4g<kt�$?jm2[
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 0,@��+����Z�k<�[w�3�릫�J0�V
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: �
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: w�jL>ןΤ�{.�d�/y��@AJFG�L�oh������;]?j�ӑX@KI�&
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: /L��S�YH�"FA�{64Dө�p�I�F��&�HT�?Q&�3+o��f�pP�{ ��$�%+��aJiF��Lb��<���x���nw%
+2026-12-17 05:58:32.058 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: �a�4�mU�(�����r 10��=�[�Y=Y�|��ETM1a�R�n!x�΋�ω��5x�[;����i
+2026-12-17 05:58:32.154 T:3525709   debug <CWebserver[8099]>: request received for /jsonrpc
+2026-12-17 05:58:32.359 T:3524251    info <general>: Skipped 1 duplicate messages..
+2026-12-17 05:58:32.359 T:3524251   debug <general>: CVideoPlayer::SetCaching - caching state 1
+2026-12-17 05:58:32.359 T:3524251   debug <general>: CDVDClock::SetSpeedAdjust - adjusted:0.000000
+2026-12-17 05:58:32.359 T:3524251   debug <general>: demuxer seek to: 108006.000000
+2026-12-17 05:58:32.361 T:3524255   debug <general>: easy_acquire - Created session to http://127.0.0.1
+2026-12-17 05:58:32.361 T:3524255   debug <general>: CurlFile::CReadState::Connect - (0x14a338df0) Resume from position 360087500
+2026-12-17 05:58:32.361 T:3524255   debug <general>: Curl::Debug - TEXT: Uses proxy env variable NO_PROXY == '127.0.0.1,localhost'
+2026-12-17 05:58:32.362 T:3524255   debug <general>: Curl::Debug - TEXT:   Trying 127.0.0.1:8765...
+2026-12-17 05:58:32.362 T:3524255   debug <general>: Curl::Debug - TEXT: Connected to 127.0.0.1 () port 8765
+2026-12-17 05:58:32.362 T:3524255   debug <general>: Curl::Debug - HEADER_OUT: GET /test.mkv HTTP/1.1
+2026-12-17 05:58:32.362 T:3524255   debug <general>: Curl::Debug - HEADER_OUT: Host: 127.0.0.1:8765
+2026-12-17 05:58:32.362 T:3524255   debug <general>: Curl::Debug - HEADER_OUT: Range: bytes=360087500-
+2026-12-17 05:58:32.362 T:3524255   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:32.362 T:3524255   debug <general>: Curl::Debug - HEADER_OUT: Accept: */*
+2026-12-17 05:58:32.362 T:3524255   debug <general>: Curl::Debug - HEADER_OUT: Accept-Encoding: deflate, gzip
+2026-12-17 05:58:32.362 T:3524255   debug <general>: Curl::Debug - HEADER_OUT: Accept-Charset: UTF-8,*;q=0.8
+2026-12-17 05:58:32.362 T:3524255   debug <general>: Curl::Debug - TEXT: Request completely sent off
+2026-12-17 05:58:32.362 T:3524255   debug <general>: Curl::Debug - HEADER_IN: HTTP/1.1 206 Partial Content
+2026-12-17 05:58:32.362 T:3524255   debug <general>: Curl::Debug - HEADER_IN: Server: BaseHTTP/0.6 Python/3.12.11
+2026-12-17 05:58:32.362 T:3524255   debug <general>: Curl::Debug - HEADER_IN: Date: Thu, 17 Dec 2026 13:58:32 GMT
+2026-12-17 05:58:32.363 T:3524255   debug <general>: Curl::Debug - HEADER_IN: Content-Type: video/x-matroska
+2026-12-17 05:58:32.363 T:3524255   debug <general>: Curl::Debug - HEADER_IN: Accept-Ranges: bytes
+2026-12-17 05:58:32.363 T:3524255   debug <general>: Curl::Debug - HEADER_IN: Content-Length: 131072
+2026-12-17 05:58:32.363 T:3524255   debug <general>: Curl::Debug - HEADER_IN: Content-Range: bytes 360087500-360218571/360218572
+2026-12-17 05:58:32.363 T:3524255   debug <general>: Curl::Debug - TEXT: Connection #0 to host 127.0.0.1 left intact
+2026-12-17 05:58:32.363 T:3524255   debug <general>: CDoubleCache::Reset - (0x600000ede600) Cache miss for 360087500 with new=0-0 and old=13402112-23887872
+2026-12-17 05:58:32.363 T:3524255   debug <general>: CFileCache::Process - <http://127.0.0.1:8765/test.mkv> cache completely reset for seek to position 360087500
+2026-12-17 05:58:32.363 T:3524255   debug <general>: CFileCache::Process - <http://127.0.0.1:8765/test.mkv> source read hit eof
+2026-12-17 05:58:32.363 T:3524251   debug <general>: CFileCache::Seek - <http://127.0.0.1:8765/test.mkv> waiting for position 360214644
+2026-12-17 05:58:32.368 T:3524258   debug <general>: CDVDAudio::Pause - pausing audio stream
+2026-12-17 05:58:32.370 T:3524255   debug <general>: CurlFile::CReadState::Connect - (0x14a338df0) Resume from position 106267978
+2026-12-17 05:58:32.370 T:3524255   debug <general>: Curl::Debug - TEXT: Uses proxy env variable NO_PROXY == '127.0.0.1,localhost'
+2026-12-17 05:58:32.370 T:3524255   debug <general>: Curl::Debug - TEXT: Re-using existing connection with host 127.0.0.1
+2026-12-17 05:58:32.370 T:3524255   debug <general>: Curl::Debug - HEADER_OUT: GET /test.mkv HTTP/1.1
+2026-12-17 05:58:32.370 T:3524255   debug <general>: Curl::Debug - HEADER_OUT: Host: 127.0.0.1:8765
+2026-12-17 05:58:32.370 T:3524255   debug <general>: Curl::Debug - HEADER_OUT: Range: bytes=106267978-
+2026-12-17 05:58:32.370 T:3524255   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:32.370 T:3524255   debug <general>: Curl::Debug - HEADER_OUT: Accept: */*
+2026-12-17 05:58:32.370 T:3524255   debug <general>: Curl::Debug - HEADER_OUT: Accept-Encoding: deflate, gzip
+2026-12-17 05:58:32.370 T:3524255   debug <general>: Curl::Debug - HEADER_OUT: Accept-Charset: UTF-8,*;q=0.8
+2026-12-17 05:58:32.370 T:3524255   debug <general>: Curl::Debug - HEADER_IN: HTTP/1.1 403 Forbidden
+2026-12-17 05:58:32.370 T:3524255   debug <general>: Curl::Debug - HEADER_IN: Server: BaseHTTP/0.6 Python/3.12.11
+2026-12-17 05:58:32.370 T:3524255   debug <general>: Curl::Debug - HEADER_IN: Date: Thu, 17 Dec 2026 13:58:32 GMT
+2026-12-17 05:58:32.370 T:3524255   debug <general>: Curl::Debug - HEADER_IN: Content-Length: 25
+2026-12-17 05:58:32.370 T:3524255   debug <general>: Curl::Debug - TEXT: The requested URL returned error: 403
+2026-12-17 05:58:32.371 T:3524255   debug <general>: Curl::Debug - TEXT: closing connection #0
+2026-12-17 05:58:32.371 T:3524255   error <general>: CCurlFile::CReadState::FillBuffer - (0x14a338df0) Failed: HTTP returned code 403
+2026-12-17 05:58:32.371 T:3524255   debug <general>: CDoubleCache::Reset - (0x600000ede600) Cache miss for 106267978 with new=360087500-360218572 and old=13402112-23887872
+2026-12-17 05:58:32.371 T:3524255   debug <general>: CFileCache::Process - <http://127.0.0.1:8765/test.mkv> cache completely reset for seek to position 106267978
+2026-12-17 05:58:32.371 T:3524255   error <general>: CFileCache::Process - <http://127.0.0.1:8765/test.mkv> source read didn't return any data before eof!
+2026-12-17 05:58:32.371 T:3523105   debug <general>: ------ Window Init (DialogSeekBar.xml) ------
+2026-12-17 05:58:32.372 T:3523105   debug <general>: ------ Window Init (Custom_1109_TopBarOverlay.xml) ------
+2026-12-17 05:58:32.373 T:3524251   error <general>: ffmpeg[0x138021458]: [matroska,webm] File ended prematurely at pos. 106267978 (0x655854a)
+2026-12-17 05:58:32.543 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  �
+2026-12-17 05:58:32.544 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Server hello (2):
+2026-12-17 05:58:32.544 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   |X�X,���w�O7VZaZ�G�cl�����(�1 ᒉ_^��ݴ�ݐ���U�~eQ $�lT�*�  4 +  3 $   ���!0����e�t���Cx5�
+2026-12-17 05:58:32.544 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: �÷���k )   
+2026-12-17 05:58:32.544 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  
+2026-12-17 05:58:32.544 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  :
+2026-12-17 05:58:32.544 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:32.544 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+2026-12-17 05:58:32.544 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   % #     
+2026-12-17 05:58:32.544 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   �         h2
+2026-12-17 05:58:32.544 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  E
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Finished (20):
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:   0�Jv�������p��??4�R�{�x�{�RP^y���r&hst�tl�
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  E
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (OUT), TLS handshake, Finished (20):
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:   0-�<q.�~nG'Oͱ�w}�MT=D�)��^уd΢f�G�3���c� �
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / [blank] / UNDEF
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT: ALPN: server accepted h2
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT: Server certificate:
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT:  subject: C=DE; ST=Nordrhein-Westfalen; O=RWTH Aachen University; CN=ftp.halifax.rwth-aachen.de
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT:  start date: Aug 21 06:50:19 2026 GMT
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT:  expire date: Mar  8 06:50:18 2027 GMT
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT:  subjectAltName: host "ftp.halifax.rwth-aachen.de" matched cert's "ftp.halifax.rwth-aachen.de"
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT:  issuer: C=GR; O=Hellenic Academic and Research Institutions CA; CN=GEANT TLS ECC 1
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT:  SSL certificate verify ok.
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  Q
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT: using HTTP/2
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] OPENED stream for https://ftp.halifax.rwth-aachen.de/xbmc/addons/omega/metadata.generic.artists/metadata.generic.artists-1.0.21.zip
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [:method: GET]
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [:scheme: https]
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [:authority: ftp.halifax.rwth-aachen.de]
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [:path: /xbmc/addons/omega/metadata.generic.artists/metadata.generic.artists-1.0.21.zip]
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [range: bytes=0-]
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [user-agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b]
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [accept: */*]
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [accept-encoding: deflate, gzip]
+2026-12-17 05:58:32.545 T:3523290   debug <general>: Curl::Debug - TEXT: [HTTP/2] [1] [accept-charset: UTF-8,*;q=0.8]
+2026-12-17 05:58:32.546 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  �
+2026-12-17 05:58:32.546 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:32.546 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: GET /xbmc/addons/omega/metadata.generic.artists/metadata.generic.artists-1.0.21.zip HTTP/2
+2026-12-17 05:58:32.546 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Host: ftp.halifax.rwth-aachen.de
+2026-12-17 05:58:32.546 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Range: bytes=0-
+2026-12-17 05:58:32.546 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:32.546 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept: */*
+2026-12-17 05:58:32.546 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept-Encoding: deflate, gzip
+2026-12-17 05:58:32.546 T:3523290   debug <general>: Curl::Debug - HEADER_OUT: Accept-Charset: UTF-8,*;q=0.8
+2026-12-17 05:58:32.546 T:3523290   debug <general>: Curl::Debug - TEXT: Request completely sent off
+2026-12-17 05:58:32.840 T:3524257 warning <general>: OutputPicture - timeout waiting for buffer
+2026-12-17 05:58:32.852 T:3526342   debug <general>: CDVDMsgGeneralSynchronize - global timeout
+2026-12-17 05:58:32.919 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: *
+2026-12-17 05:58:32.920 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:32.920 T:3523290   debug <general>: Curl::Debug - TEXT: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+2026-12-17 05:58:32.920 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:    +"��s         �hE�!���Ӄ��c�u�5����|�%�j�(�,�5�P= #,P�.�i��wR�0@� ~	^���^{������$�0��2!+b������7Py�tӋ�W�ҳ�Fd́ҧ��<ZV�5g�"d~��l_����Q74y*�;Qр��A��P�7>_�`�lԎ�����IvD���{���S����V��>�����$���������"Z�>�S;Tn㟰�Dr}�Ϫ%�j	�}'g�󐗴�  
+2026-12-17 05:58:32.920 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  �
+2026-12-17 05:58:32.921 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:32.921 T:3523290   debug <general>: Curl::Debug - HEADER_IN: HTTP/2 206 
+2026-12-17 05:58:32.921 T:3523290   debug <general>: Curl::Debug - HEADER_IN: server: nginx/1.26.3
+2026-12-17 05:58:32.922 T:3523290   debug <general>: Curl::Debug - HEADER_IN: date: Thu, 17 Dec 2026 13:58:32 GMT
+2026-12-17 05:58:32.922 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-type: application/zip
+2026-12-17 05:58:32.922 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-length: 156191
+2026-12-17 05:58:32.922 T:3523290   debug <general>: Curl::Debug - HEADER_IN: last-modified: Sat, 14 Nov 2026 13:47:30 GMT
+2026-12-17 05:58:32.922 T:3523290   debug <general>: Curl::Debug - HEADER_IN: alt-svc: h3=":443"; ma=86400
+2026-12-17 05:58:32.922 T:3523290   debug <general>: Curl::Debug - HEADER_IN: content-range: bytes 0-156190/156191
+2026-12-17 05:58:32.922 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT:  '
+2026-12-17 05:58:32.922 T:3523290   debug <general>: Curl::Debug - SSL_DATA_OUT: 
+2026-12-17 05:58:32.967 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: @
+2026-12-17 05:58:33.114 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:33.115 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: @
+2026-12-17 05:58:33.182 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:33.183 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  5
+2026-12-17 05:58:33.183 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:33.183 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: @
+2026-12-17 05:58:33.247 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:33.247 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: @
+2026-12-17 05:58:33.282 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:33.282 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN:  5
+2026-12-17 05:58:33.282 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:33.365 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: @
+2026-12-17 05:58:33.365 T:3524257   debug <general>: CPtsTracker: pattern lost on diff 0.000000, number of losses 1
+2026-12-17 05:58:33.367 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: 
+2026-12-17 05:58:33.368 T:3523290   debug <general>: Curl::Debug - SSL_DATA_IN: @
+2026-12-17 05:58:33.376 T:3524251   debug <general>: SeekTime - unknown position after seek
+2026-12-17 05:58:33.377 T:3524251   debug <general>: demuxer seek to: 108006.000000, success
+2026-12-17 05:58:33.377 T:3524251   debug <general>: CVideoPlayer::FlushBuffers - flushing buffers
+2026-12-17 05:58:33.383 T:3524258   debug <general>: CDVDAudio::Flush - flush audio stream
+2026-12-17 05:58:33.383 T:3524258   debug <general>: CDVDAudio::Pause - pausing audio stream
+2026-12-17 05:58:33.386 T:3524257   debug <general>: CVideoPlayerVideo - CDVDMsg::GENERAL_SYNCHRONIZE
+2026-12-17 05:58:33.386 T:3524251   debug <general>: CVideoPlayer - CDVDMsg::GENERAL_SYNCHRONIZE
+2026-12-17 05:58:33.386 T:3524258   debug <general>: CVideoPlayerAudio - CDVDMsg::GENERAL_SYNCHRONIZE
+2026-12-17 05:58:33.387 T:3524251   debug <general>: CVideoPlayer::SetCaching - caching state 0
+2026-12-17 05:58:33.387 T:3524251   debug <general>: CDVDClock::SetSpeedAdjust - adjusted:0.000000
+2026-12-17 05:58:33.387 T:3524251    info <general>: Process - eof reading from demuxer
+2026-12-17 05:58:33.387 T:3524251    info <general>: CVideoPlayer::OnExit()
+2026-12-17 05:58:33.387 T:3524251    info <general>: VideoPlayer: eof, waiting for queues to empty
+2026-12-17 05:58:33.387 T:3524251   debug <general>: CVideoPlayer: updating file item stream details with available streams
+2026-12-17 05:58:33.387 T:3524251    info <general>: Closing stream player 1
+2026-12-17 05:58:33.387 T:3524251    info <general>: Waiting for audio thread to exit
+2026-12-17 05:58:33.399 T:3524258    info <general>: thread end: CVideoPlayerAudio::OnExit()
+2026-12-17 05:58:33.399 T:3524258   debug <general>: Thread VideoPlayerAudio 0x16e937000 terminating
+2026-12-17 05:58:33.400 T:3524251    info <general>: Closing audio device
+2026-12-17 05:58:33.400 T:3524251   debug <general>: CDVDAudio::Flush - flush audio stream
+2026-12-17 05:58:33.400 T:3523167   debug <general>: CActiveAE::DiscardStream - audio stream deleted
+2026-12-17 05:58:33.400 T:3523167   debug <general>: CActiveAE::ClearDiscardedBuffers - buffer pool deleted
+2026-12-17 05:58:33.400 T:3524251    info <general>: Skipped 2 duplicate messages..
+2026-12-17 05:58:33.400 T:3524251    info <general>: Deleting audio codec
+2026-12-17 05:58:33.401 T:3524251    info <general>: Closing stream player 2
+2026-12-17 05:58:33.401 T:3524251    info <general>: waiting for video thread to exit
+2026-12-17 05:58:33.401 T:3524257    info <general>: thread end: video_thread
+2026-12-17 05:58:33.401 T:3524257   debug <general>: Thread VideoPlayerVideo 0x16e8ab000 terminating
+2026-12-17 05:58:33.401 T:3524251    info <general>: deleting video codec
+2026-12-17 05:58:33.413 T:3524255   debug <general>: Thread FileCache 0x16d8e7000 terminating
+2026-12-17 05:58:33.413 T:3523168    info <general>: CActiveAESink::OpenSink - initialize sink
+2026-12-17 05:58:33.414 T:3524251   debug <general>: Curl::Debug - TEXT: closing connection #1
+2026-12-17 05:58:33.415 T:3524251   debug <general>: Thread VideoPlayer 0x16d743000 terminating
+2026-12-17 05:58:33.415 T:3523257   debug <general>: DoWork - Saving file state for video item http://127.0.0.1:8765/test.mkv
+2026-12-17 05:58:33.416 T:3523257   debug <general>: Curl::Debug - TEXT: Uses proxy env variable NO_PROXY == '127.0.0.1,localhost'
+2026-12-17 05:58:33.416 T:3523257   debug <general>: Curl::Debug - TEXT:   Trying 127.0.0.1:8765...
+2026-12-17 05:58:33.417 T:3523257   debug <general>: Curl::Debug - TEXT: Connected to 127.0.0.1 () port 8765
+2026-12-17 05:58:33.417 T:3523257   debug <general>: Curl::Debug - HEADER_OUT: HEAD /test.mkv HTTP/1.1
+2026-12-17 05:58:33.417 T:3523257   debug <general>: Curl::Debug - HEADER_OUT: Host: 127.0.0.1:8765
+2026-12-17 05:58:33.417 T:3523257   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:33.417 T:3523257   debug <general>: Curl::Debug - HEADER_OUT: Accept: */*
+2026-12-17 05:58:33.417 T:3523257   debug <general>: Curl::Debug - HEADER_OUT: Accept-Encoding: deflate, gzip
+2026-12-17 05:58:33.417 T:3523257   debug <general>: Curl::Debug - HEADER_OUT: Accept-Charset: UTF-8,*;q=0.8
+2026-12-17 05:58:33.417 T:3523257   debug <general>: Curl::Debug - TEXT: Request completely sent off
+2026-12-17 05:58:33.418 T:3523257   debug <general>: Curl::Debug - HEADER_IN: HTTP/1.1 200 OK
+2026-12-17 05:58:33.418 T:3523257   debug <general>: Curl::Debug - HEADER_IN: Server: BaseHTTP/0.6 Python/3.12.11
+2026-12-17 05:58:33.418 T:3523257   debug <general>: Curl::Debug - HEADER_IN: Date: Thu, 17 Dec 2026 13:58:33 GMT
+2026-12-17 05:58:33.418 T:3523257   debug <general>: Curl::Debug - HEADER_IN: Content-Type: video/x-matroska
+2026-12-17 05:58:33.418 T:3523257   debug <general>: Curl::Debug - HEADER_IN: Accept-Ranges: bytes
+2026-12-17 05:58:33.418 T:3523257   debug <general>: Curl::Debug - HEADER_IN: Content-Length: 360218572
+2026-12-17 05:58:33.418 T:3523257   debug <general>: Curl::Debug - TEXT: Connection #0 to host 127.0.0.1 left intact
+2026-12-17 05:58:33.420 T:3523257   debug <general>: Curl::Debug - TEXT: Uses proxy env variable NO_PROXY == '127.0.0.1,localhost'
+2026-12-17 05:58:33.421 T:3523257   debug <general>: Curl::Debug - TEXT: Re-using existing connection with host 127.0.0.1
+2026-12-17 05:58:33.421 T:3523257   debug <general>: Curl::Debug - HEADER_OUT: HEAD /test.mkv HTTP/1.1
+2026-12-17 05:58:33.422 T:3523257   debug <general>: Curl::Debug - HEADER_OUT: Host: 127.0.0.1:8765
+2026-12-17 05:58:33.422 T:3523257   debug <general>: Curl::Debug - HEADER_OUT: User-Agent: Kodi/21.3 (Macintosh; ARM Mac OS X 15_7_9) App_Bitness/64 Version/21.3-(21.3.0)-Git:20251031-a3a448d26b
+2026-12-17 05:58:33.422 T:3523257   debug <general>: Curl::Debug - HEADER_OUT: Accept: */*
+2026-12-17 05:58:33.422 T:3523257   debug <general>: Curl::Debug - HEADER_OUT: Accept-Encoding: deflate, gzip
+2026-12-17 05:58:33.422 T:3523257   debug <general>: Curl::Debug - HEADER_OUT: Accept-Charset: UTF-8,*;q=0.8
+2026-12-17 05:58:33.422 T:3523257   debug <general>: Curl::Debug - HEADER_IN: HTTP/1.1 200 OK
+2026-12-17 05:58:33.422 T:3523257   debug <general>: Curl::Debug - HEADER_IN: Server: BaseHTTP/0.6 Python/3.12.11
+2026-12-17 05:58:33.422 T:3523257   debug <general>: Curl::Debug - HEADER_IN: Date: Thu, 17 Dec 2026 13:58:33 GMT
+2026-12-17 05:58:33.422 T:3523257   debug <general>: Curl::Debug - HEADER_IN: Content-Type: video/x-matroska
+2026-12-17 05:58:33.422 T:3523257   debug <general>: Curl::Debug - HEADER_IN: Accept-Ranges: bytes
+2026-12-17 05:58:33.422 T:3523257   debug <general>: Curl::Debug - HEADER_IN: Content-Length: 360218572
+2026-12-17 05:58:33.422 T:3523257   debug <general>: Curl::Debug - TEXT: Connection #0 to host 127.0.0.1 left intact
+2026-12-17 05:58:33.423 T:3523105   debug <general>: Flush - flushing renderer
+2026-12-17 05:58:33.428 T:3523257   debug <general>: OnPlayBackEnded: CApplicationPlayerCallback::OnPlayBackEnded
+2026-12-17 05:58:33.431 T:3523105    info <general>: GL: Using CVBREF render method
+2026-12-17 05:58:33.431 T:3523105   debug <general>: GL: Requested render method: 0
+2026-12-17 05:58:33.431 T:3523105   debug <general>: GL: using shader format: NV12
+2026-12-17 05:58:33.431 T:3523105   debug <general>: GL: using tonemap method: reinhard
+2026-12-17 05:58:33.431 T:3523105    info <general>: GL: Selecting YUV 2 RGB shader
+2026-12-17 05:58:33.433 T:3523105    info <general>: Using GL_TEXTURE_RECTANGLE
+2026-12-17 05:58:33.435 T:3523105    info <general>: CVideoPlayer::CloseFile()
+2026-12-17 05:58:33.435 T:3523105   debug <general>: DeleteRenderer - deleting renderer
+2026-12-17 05:58:33.435 T:3523105   debug <general>: LinuxRendererGL: Cleaning up GL resources
+2026-12-17 05:58:33.435 T:3523105    info <general>: VideoPlayer: waiting for threads to exit
+2026-12-17 05:58:33.435 T:3523105    info <general>: VideoPlayer: finished waiting
+2026-12-17 05:58:33.435 T:3523105    info <general>: CVideoPlayer::CloseFile()
+2026-12-17 05:58:33.435 T:3523105    info <general>: VideoPlayer: waiting for threads to exit
+2026-12-17 05:58:33.435 T:3523105    info <general>: VideoPlayer: finished waiting
+2026-12-17 05:58:33.435 T:3523105   debug <general>: Radio UECP (RDS) Processor - delete ~CDVDRadioRDSData
+2026-12-17 05:58:33.435 T:3523105   debug <general>: Audio ID3 tag processor - delete ~CVideoPlayerAudioID3
+2026-12-17 05:58:33.435 T:3523105   debug <general>: CGUIWindowManager::PreviousWindow: Deactivate
+2026-12-17 05:58:33.435 T:3523105   debug <general>: ------ Window Deinit (VideoFullScreen.xml) ------
+2026-12-17 05:58:33.438 T:3523105   debug <general>: CGUIWindowManager::PreviousWindow: Activate new
+2026-12-17 05:58:33.438 T:3523105   debug <general>: ------ Window Init (Home.xml) ------
+2026-12-17 05:58:33.438 T:3523105   debug <general>: CDirectoryProvider[addons://]: refreshing..
+2026-12-17 05:58:33.438 T:3523105   debug <general>: CDirectoryProvider[addons://sources/video/]: refreshing..
+2026-12-17 05:58:33.438 T:3523105   debug <general>: CDirectoryProvider[addons://sources/audio/]: refreshing..
+2026-12-17 05:58:33.438 T:3523105   debug <general>: CDirectoryProvider[addons://sources/game/]: refreshing..
+2026-12-17 05:58:33.438 T:3523105   debug <general>: CDirectoryProvider[addons://sources/executable/]: refreshing..
+2026-12-17 05:58:33.438 T:3523105   debug <general>: CDirectoryProvider[addons://sources/image/]: refreshing..
+2026-12-17 05:58:33.438 T:3523105   debug <general>: CDirectoryProvider[library://video/]: refreshing..
+2026-12-17 05:58:33.438 T:3523105   debug <general>: CDirectoryProvider[sources://video/]: refreshing..
+2026-12-17 05:58:33.438 T:3523105   debug <general>: CDirectoryProvider[special://videoplaylists/]: refreshing..
+2026-12-17 05:58:33.438 T:3523105   debug <general>: CDirectoryProvider[favourites://]: refreshing..
+2026-12-17 05:58:33.438 T:3523105   debug <general>: CDirectoryProvider[sources://pictures/]: refreshing..
+2026-12-17 05:58:33.438 T:3523105   debug <general>: CDirectoryProvider[addons://sources/game/]: refreshing..
+2026-12-17 05:58:33.438 T:3523257   debug <general>: CAddonDatabase: SELECT repo.id FROM repo .. took 0 ms
+2026-12-17 05:58:33.442 T:3523257   debug <general>: CAddonDatabase: query  SELECT addons.*, repo.addonID AS repoID FROM addons JOIN addonlinkrepo ON addons.id=addonlinkrepo.idAddon JOIN repo ON repo.id=addonlinkrepo.idRepo WHERE addonlinkrepo.idRepo IN (1) ORDER BY repo.addonID, addons.addonID returned 1106 rows in 3 ms
+2026-12-17 05:58:33.453 T:3523289   debug <general>: CMultiPathDirectory::GetDirectory(multipath://special%3a%2f%2fprofile%2fplaylists%2fvideo/special%3a%2f%2fprofile%2fplaylists%2fmixed/)
+2026-12-17 05:58:33.453 T:3523289   debug <general>: Getting Directory (special://profile/playlists/video)
+2026-12-17 05:58:33.453 T:3523289   debug <general>: Getting Directory (special://profile/playlists/mixed)
+2026-12-17 05:58:33.453 T:3523289   debug <general>: CMultiPathDirectory::MergeItems, items = 0
+2026-12-17 05:58:33.467 T:3523257   debug <general>: CAddonDatabase::GetAddons took 28 ms
+2026-12-17 05:58:33.470 T:3523257   debug <general>: CAddonMgr::GetAvailableUpdatesOrOutdatedAddons took 31 ms
+2026-12-17 05:58:33.480 T:3523105   debug <general>: ------ Window Deinit (DialogSeekBar.xml) ------
