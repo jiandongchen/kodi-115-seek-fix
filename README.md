@@ -15,13 +15,17 @@ negative response as failure, so the 403 counted as success, the next read retur
 
 ## The fix (`patches/0001-*.patch`)
 
-- treat a missing response or an HTTP error on reconnect as a failure (as `Open()` does) and
-  fall back to a single session
-- retry 403/429/503 and missing responses with a backoff (`<network><curlretries>` times:
-  0.5 s, 1 s, 2 s, then 4 s)
-- `CFileCache::Seek` reports a failed source seek instead of success, and the cache goes back to
-  the previous source position so playback continues
-- new advanced setting `<network><disablemultisession>true</disablemultisession>` to use a single
+Backport of the upstream change (`upstream/0001-*.patch`, for master):
+
+- an HTTP error on reconnect is a failure: fall back to a single session, then retry 403/429/503
+  up to `<network><curlretries>` times (at most 3) after 0.5 s, 1 s and 2 s
+- if the seek still fails, `Seek()` returns -1 and the next seek reconnects
+
+Additions for 21.3 only:
+
+- `CFileCache::Seek` reports a failed source seek and goes back to the previous source position
+  (master has had this since ad03fcf1d)
+- advanced setting `<network><disablemultisession>true</disablemultisession>` to use a single
   connection from the start
 
 Suggested `advancedsettings.xml` for such a source:
