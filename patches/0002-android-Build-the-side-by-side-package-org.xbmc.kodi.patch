@@ -1,8 +1,7 @@
-From 31f3946c59314c347e46d8e26679e890bfa2dc66 Mon Sep 17 00:00:00 2001
+From 52a2c291d41be15afc03faf9a555b468556166e5 Mon Sep 17 00:00:00 2001
 From: Jiandong Chen <cjd19940801@gmail.com>
 Date: Wed, 16 Dec 2026 18:55:24 -0800
-Subject: [PATCH] [android] Build the side-by-side package org.xbmc.kodi115 as
- "Kodi 115"
+Subject: [PATCH] [android] Build the side-by-side package org.xbmc.kodi115
 
 The package name is read from version.txt by GenerateCompileInfo.cmake,
 which runs in a separate CMake process and does not see -DAPP_PACKAGE.
@@ -10,25 +9,13 @@ Changing only -DAPP_PACKAGE renamed the Java classes but left
 CCompileInfo::GetPackage() at org.xbmc.kodi, so the app crashed at
 start looking up its classes. Set the package in version.txt.
 
+The launcher label stays "Kodi".
+
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- tools/android/packaging/xbmc/strings.xml.in | 2 +-
- version.txt                                 | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ version.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/android/packaging/xbmc/strings.xml.in b/tools/android/packaging/xbmc/strings.xml.in
-index 141a1a3..0a3a931 100644
---- a/tools/android/packaging/xbmc/strings.xml.in
-+++ b/tools/android/packaging/xbmc/strings.xml.in
-@@ -1,7 +1,7 @@
- <?xml version="1.0" encoding="utf-8"?>
- <resources>
- 
--    <string name="app_name">@APP_NAME@</string>
-+    <string name="app_name">Kodi 115</string>
-     <string name="search_hint">@APP_NAME@</string>
- 
-     <string name="suggestion_channel">Suggestions</string>
 diff --git a/version.txt b/version.txt
 index 3f96d66..185f5ea 100644
 --- a/version.txt

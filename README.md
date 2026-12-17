@@ -42,6 +42,6 @@ Suggested `advancedsettings.xml` for such a source:
 ## Build
 
 GitHub Actions (`.github/workflows/build.yml`) builds an armeabi-v7a release APK with package
-name `org.xbmc.kodi115` (installs next to the official `org.xbmc.kodi`; label "Kodi 115",
+name `org.xbmc.kodi115` (installs next to the official `org.xbmc.kodi`; launcher label "Kodi",
 `patches/0002-*.patch`). Signing uses the repository secrets `KEYSTORE_B64`,
 `KEYSTORE_PASSWORD` and `KEY_ALIAS`. The APK is uploaded as the `kodi115-apk` artifact.
