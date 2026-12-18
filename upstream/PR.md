@@ -47,3 +47,5 @@ Seeking no longer ends playback when a server that limits connections per file t
 - [x] I have read the **[Contributing](https://github.com/xbmc/xbmc/blob/master/docs/CONTRIBUTING.md)** document
 - [x] I have added tests to cover my change
 - [x] All new and existing tests passed
+
+Submitted as https://github.com/xbmc/xbmc/pull/31390 (2026-12-18).
