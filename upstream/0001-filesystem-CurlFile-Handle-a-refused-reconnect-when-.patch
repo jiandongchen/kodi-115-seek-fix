@@ -1,4 +1,4 @@
-From 7c6e71c6229643772a78f210cf66bcfb396f82bc Mon Sep 17 00:00:00 2001
+From e717a005463811a9be0ab1203cf2a8510ed3f237 Mon Sep 17 00:00:00 2001
 From: Jiandong Chen <cjd19940801@gmail.com>
 Date: Wed, 16 Dec 2026 19:39:30 -0800
 Subject: [PATCH] [filesystem][CurlFile] Handle a refused reconnect when
@@ -20,31 +20,18 @@ session, and retry a refused reconnect after a delay.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- xbmc/filesystem/CurlFile.cpp              |  79 +++++++--
+ xbmc/filesystem/CurlFile.cpp              |  73 +++++++--
  xbmc/filesystem/CurlFile.h                |   3 +
  xbmc/filesystem/test/CMakeLists.txt       |   1 +
  xbmc/filesystem/test/TestCurlFileSeek.cpp | 187 ++++++++++++++++++++++
- 4 files changed, 261 insertions(+), 9 deletions(-)
+ 4 files changed, 255 insertions(+), 9 deletions(-)
  create mode 100644 xbmc/filesystem/test/TestCurlFileSeek.cpp
 
 diff --git a/xbmc/filesystem/CurlFile.cpp b/xbmc/filesystem/CurlFile.cpp
-index d3e91e4e0..603a23959 100644
+index d3e91e4e0..69d2d0892 100644
 --- a/xbmc/filesystem/CurlFile.cpp
 +++ b/xbmc/filesystem/CurlFile.cpp
-@@ -65,6 +65,12 @@ constexpr auto proxyType2CUrlProxyType{make_map<XFILE::CCurlFile::ProxyType, lon
- 
- std::vector<uint8_t> cachedCaCertsBlob; // cached CA certs file
- 
-+// Status codes of a server that rejects a connection while its connection limit is reached
-+bool IsRetryableHttpStatus(long status)
-+{
-+  return status == 403 || status == 429 || status == 503;
-+}
-+
- } // unnamed namespace
- 
- #define FILLBUFFER_OK         0
-@@ -1484,6 +1490,9 @@ int64_t CCurlFile::Seek(int64_t iFilePosition, int iWhence)
+@@ -1484,6 +1484,9 @@ int64_t CCurlFile::Seek(int64_t iFilePosition, int iWhence)
    if(m_state->Seek(nextPos))
      return nextPos;
  
@@ -54,7 +41,7 @@ index d3e91e4e0..603a23959 100644
    if (m_multisession)
    {
      if (!m_oldState)
-@@ -1513,18 +1522,54 @@ int64_t CCurlFile::Seek(int64_t iFilePosition, int iWhence)
+@@ -1513,18 +1516,54 @@ int64_t CCurlFile::Seek(int64_t iFilePosition, int iWhence)
    else
      m_state->Disconnect();
  
@@ -89,7 +76,7 @@ index d3e91e4e0..603a23959 100644
 -  m_state->m_bRetry = m_allowRetry;
 +    const int maxRetries =
 +        std::min(CServiceBroker::GetSettingsComponent()->GetAdvancedSettings()->m_curlretries, 3);
-+    for (int retry = 0; retry < maxRetries && IsRetryableHttpStatus(response); ++retry)
++    for (int retry = 0; retry < maxRetries && response == 403; ++retry)
 +    {
 +      const auto delay = 500ms * (1 << retry);
 +      CLog::Log(LOGWARNING,
@@ -118,7 +105,7 @@ index d3e91e4e0..603a23959 100644
    if(response < 0 && (m_state->m_fileSize == 0 || m_state->m_fileSize != m_state->m_filePos))
    {
      if(m_multisession)
-@@ -1551,6 +1596,22 @@ int64_t CCurlFile::Seek(int64_t iFilePosition, int iWhence)
+@@ -1551,6 +1590,22 @@ int64_t CCurlFile::Seek(int64_t iFilePosition, int iWhence)
    return m_state->m_filePos;
  }
  

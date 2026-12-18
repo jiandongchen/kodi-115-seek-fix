@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     env:
-      KODI_BASE: a36c94492719eaccc6768f93ecbe34be48623507
+      KODI_BASE: d9493191c429d550703f9a8445780e0c29bdc7f9
       TESTS: "TestCurlFileSeek.*:TestCurlHttpClientNetwork.*:TestCurlHttpClient.*:TestHTTPDirectory.*:TestFileCache.*"
     steps:
       - uses: actions/checkout@v7
