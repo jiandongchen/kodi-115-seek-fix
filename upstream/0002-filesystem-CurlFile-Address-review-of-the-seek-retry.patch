@@ -1,7 +1,7 @@
 From 9a47abb0bdca33424938d2ae33cf3b058244cfb9 Mon Sep 17 00:00:00 2001
 From: Jiandong Chen <cjd19940801@gmail.com>
 Date: Thu, 17 Dec 2026 21:27:50 -0800
-Subject: [PATCH 2/2] [filesystem][CurlFile] Address review of the seek retry
+Subject: [PATCH 2/3] [filesystem][CurlFile] Address review of the seek retry
 
 Log the URL without its query, as a redirect target can carry a
 signature. Repeat the seek at the resolved position, since a failed

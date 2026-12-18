@@ -1,0 +1,31 @@
+From bcb00d69375c9f44f66197793496f349a4961553 Mon Sep 17 00:00:00 2001
+From: Jiandong Chen <cjd19940801@gmail.com>
+Date: Thu, 17 Dec 2026 22:03:52 -0800
+Subject: [PATCH 3/3] [filesystem][CurlFile] Fail the seek when a retry gets no
+ response
+
+A retry that fails before the server responds returns 0, which was
+taken as success.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ xbmc/filesystem/CurlFile.cpp | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/xbmc/filesystem/CurlFile.cpp b/xbmc/filesystem/CurlFile.cpp
+index c1ee3cc4d..ab4a2f255 100644
+--- a/xbmc/filesystem/CurlFile.cpp
++++ b/xbmc/filesystem/CurlFile.cpp
+@@ -1553,7 +1553,8 @@ int64_t CCurlFile::Seek(int64_t iFilePosition, int iWhence)
+       response = Reconnect(nextPos);
+     }
+ 
+-    if (response >= 400)
++    // 0: a retry failed before the server responded
++    if (response >= 400 || response == 0)
+     {
+       CLog::Log(LOGERROR, "CCurlFile::{} - <{}> Seek to {} failed with {}", __FUNCTION__, logUrl,
+                 nextPos, response);
+-- 
+2.50.1 (Apple Git-155)
+
